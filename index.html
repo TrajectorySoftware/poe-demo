@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldstream pathways of effect</title>
+<meta name="claude:search" content="An interactive pathways-of-effect diagram for a sample mine expansion, tracing project activities through environmental receptors and mitigation to residual effects. Tap any element to light up its full causal chain and read how each link works. Clean five-colour flow diagram that stacks vertically on phones and runs left to right on wide screens. Similar to an environmental assessment effects pathway or cause-and-effect map.">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#111827;--mute:#6b7280;--line:#d1d5db;--card:#ffffff;--band:#0f2f4f;
+--project:#1e40af;--activity:#b45309;--vec:#047857;--mitigation:#6d28d9;--residual:#be123c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--mute:#8b949e;--line:#30363d;--card:#161b22;--band:#0a1c30;
+--project:#60a5fa;--activity:#fbbf24;--vec:#34d399;--mitigation:#a78bfa;--residual:#fb7185}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--mute:#8b949e;--line:#30363d;--card:#161b22;--band:#0a1c30;
+--project:#60a5fa;--activity:#fbbf24;--vec:#34d399;--mitigation:#a78bfa;--residual:#fb7185}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+header{background:var(--band);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:1240px;margin:0 auto}
+header small{display:block;color:#9cc3e6;font-size:13px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:6px 0 10px;font-weight:750;letter-spacing:-.01em}
+header p{margin:0;color:#d7e6f4;max-width:60ch;font-size:15px}
+.stages{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:#d7e6f4}
+.stages span{display:inline-flex;align-items:center;gap:6px}
+.stages i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.trace{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 4px;max-width:1240px;margin:0 auto;align-items:center}
+.trace b{font-size:14px;font-weight:600;margin-right:2px}
+.trace button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--vec);background:transparent;color:var(--ink);cursor:pointer}
+.trace button.on{background:var(--vec);color:var(--bg)}
+.trace button:focus-visible,.node:focus-visible{outline:3px solid var(--project);outline-offset:2px}
+#nojs{margin:12px 16px 0;padding:10px 12px;border-radius:8px;background:#fff4d6;color:#5c4100;font-size:14px}
+#hint{font-size:13px;color:var(--mute);padding:0 16px;max-width:1240px;margin:0 auto 4px;min-height:20px}
+#map{position:relative;max-width:1240px;margin:0 auto;padding:8px 16px 200px}
+#wires{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wires path{fill:none;stroke:var(--line);transition:stroke .25s,opacity .25s}
+.tiers{position:relative;display:flex;flex-direction:column;gap:34px}
+.tier h2{font-size:13px;font-weight:650;margin:0 0 8px;color:var(--c)}
+.tier .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.node{font:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--c);border-left-width:5px;border-radius:8px;padding:8px 9px;font-size:13.5px;line-height:1.25;font-weight:600;min-height:52px;transition:opacity .25s,transform .25s,box-shadow .25s;position:relative;z-index:1}
+.node.sel{box-shadow:0 0 0 3px var(--line);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent);transform:scale(1.03)}
+.dim .node:not(.lit){opacity:.22}
+.dim #wires path:not(.lit){opacity:.15}
+.tier .row[style*='--n:4'] .node{font-size:12px;padding:7px 6px;border-left-width:4px;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.tier .row[style*='--n:4']{gap:6px}
+.p{--c:var(--project)}.a{--c:var(--activity)}.v{--c:var(--vec)}.m{--c:var(--mitigation)}.r{--c:var(--residual)}
+@media(min-width:900px){
+ .tiers{flex-direction:row;gap:56px;min-height:520px}
+ .tier .row[style*='--n:4'] .node{font-size:15px;padding:12px 14px;border-left-width:5px}
+ .tier{flex:1;display:flex;flex-direction:column}
+ .tier .row{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:14px}
+ .node{font-size:15px;padding:12px 14px;min-height:64px}
+ #map{padding-bottom:40px}
+}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:4px solid var(--c);box-shadow:0 -10px 30px rgba(0,0,0,.2);border-radius:16px 16px 0 0;max-height:44vh;overflow:auto;transform:translateY(calc(100% + 60px));transition:transform .3s ease;padding:16px 18px 24px;max-width:640px;margin:0 auto}
+#sheet.open{transform:none}
+@media(min-width:900px){#sheet{left:auto;right:20px;bottom:20px;border-radius:14px;width:400px;max-height:calc(100vh - 40px)}}
+#sheet .k{font-size:13px;font-weight:650;color:var(--c)}
+#sheet h3{font-size:22px;line-height:1.15;margin:2px 36px 8px 0}
+#sheet p{margin:0 0 12px;font-size:15px}
+#sheet h4{font-size:13px;color:var(--mute);font-weight:600;margin:16px 0 6px}
+#close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:24px;cursor:pointer}
+.link{display:block;width:100%;text-align:left;font:inherit;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+.link strong{display:block;font-size:15px}
+.link span{font-size:14px;color:var(--mute)}
+.w{display:inline-block;font-size:12px;font-weight:650;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
+.w-high{color:var(--residual)}.w-moderate{color:var(--activity)}.w-low{color:var(--mute)}
+#chain{font-size:14px;margin:0 0 4px;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <small>Pathways of Effect · interactive assessment demo</small>
+ <h1>Goldstream Mine Expansion</h1>
+ <p>Every project activity traced through the receptors it touches, the mitigation that responds, and the effects that remain. Tap anything to follow its pathway.</p>
+ <div class="stages" id="stages"><span><i style="background:var(--project)"></i>Project</span><span><i style="background:var(--activity)"></i>3 activities</span><span><i style="background:var(--vec)"></i>3 receptors (VECs)</span><span><i style="background:var(--mitigation)"></i>4 mitigation measures</span><span><i style="background:var(--residual)"></i>3 residual effects</span></div>
+</div></header>
+
+<div class="trace" id="trace"><b>Trace a receptor</b><button data-id="v1">Coho Salmon Habitat</button><button data-id="v2">Air Quality</button><button data-id="v3">Indigenous Land Use</button></div>
+<div id="nojs">Static view. For tap-to-trace pathways, open this file in Safari or Chrome.</div>
+<div id="hint">Line thickness shows the strength of each link.</div>
+
+<main id="map">
+ <svg id="wires" aria-hidden="true"></svg>
+ <div class="tiers" id="tiers"><section class="tier p"><h2>Project</h2><div class="row" style="--n:1"><button class="node p" id="n-p1" data-id="p1">Goldstream Mine Expansion</button></div></section><section class="tier a"><h2>Activities</h2><div class="row" style="--n:3"><button class="node a" id="n-a1" data-id="a1">Site Clearing</button><button class="node a" id="n-a2" data-id="a2">Tailings Pond Operation</button><button class="node a" id="n-a3" data-id="a3">Increased Traffic</button></div></section><section class="tier v"><h2>Receptors (VECs)</h2><div class="row" style="--n:3"><button class="node v" id="n-v1" data-id="v1">Coho Salmon Habitat</button><button class="node v" id="n-v2" data-id="v2">Air Quality</button><button class="node v" id="n-v3" data-id="v3">Indigenous Land Use</button></div></section><section class="tier m"><h2>Mitigation</h2><div class="row" style="--n:4"><button class="node m" id="n-m1" data-id="m1">Riparian Setback &amp; Revegetation</button><button class="node m" id="n-m4" data-id="m4">Tailings Seepage Interception</button><button class="node m" id="n-m2" data-id="m2">Dust Suppression Program</button><button class="node m" id="n-m3" data-id="m3">Cultural Monitoring &amp; Access Plan</button></div></section><section class="tier r"><h2>Residual effects</h2><div class="row" style="--n:3"><button class="node r" id="n-r1" data-id="r1">Minor Habitat Alteration</button><button class="node r" id="n-r2" data-id="r2">Periodic Dust Exceedances</button><button class="node r" id="n-r3" data-id="r3">Reduced Access to Traditional Lands</button></div></section></div>
+</main>
+
+<footer>Sample project for demonstration. Built with the Pathways of Effect prototype.</footer>
+
+<aside id="sheet" aria-live="polite">
+ <button id="close" aria-label="Close">×</button>
+ <div id="sheetBody"></div>
+</aside>
+
+<script>
+{
+document.getElementById('nojs').remove();
+const T={p:'Project',a:'Activity',v:'Receptor (VEC)',m:'Mitigation',r:'Residual effect'};
+const TIERS=[['p','Project'],['a','Activities'],['v','Receptors (VECs)'],['m','Mitigation'],['r','Residual effects']];
+const N=[
+['p1','p','Goldstream Mine Expansion','A proposed expansion of the Goldstream Mine, including new open-pit development, tailings storage facility upgrades, and associated infrastructure improvements.'],
+['a1','a','Site Clearing','Removal of vegetation and topsoil across approximately 150 hectares to prepare for mine expansion footprint, access roads, and laydown areas.'],
+['a2','a','Tailings Pond Operation','Ongoing management of the tailings storage facility, including water treatment, dam monitoring, and sediment control measures.'],
+['a3','a','Increased Traffic','Additional heavy vehicle and personnel transport along regional highways and local access roads during construction and operation phases.'],
+['v1','v','Coho Salmon Habitat','Critical spawning and rearing habitat for Coho salmon in Goldstream River and its tributaries, supporting both commercial and Indigenous fisheries.'],
+['v2','v','Air Quality','Regional airshed quality including particulate matter, NOx, and SOx concentrations affecting nearby communities and ecosystems.'],
+['v3','v','Indigenous Land Use','Traditional territories and cultural landscapes used by local First Nations for harvesting, ceremony, and intergenerational knowledge transfer.'],
+['m1','m','Riparian Setback & Revegetation','Establish 30-metre riparian buffer zones along all fish-bearing streams, with native species replanting to stabilize banks and filter sediment runoff.'],
+['m4','m','Tailings Seepage Interception','Install groundwater interception wells and a liner upgrade program to capture and treat seepage before it reaches surface water systems.'],
+['m2','m','Dust Suppression Program','Apply water and binding agents on haul roads and exposed tailings surfaces; install wind fences around the tailings storage facility.'],
+['m3','m','Cultural Monitoring & Access Plan','Engage First Nations monitors during ground-disturbing activities and maintain designated access corridors to traditional harvesting and ceremonial areas.'],
+['r1','r','Minor Habitat Alteration','Despite riparian setbacks and revegetation, localized changes in stream temperature and substrate composition are expected within 200 m of the project footprint.'],
+['r2','r','Periodic Dust Exceedances','Dust suppression will reduce but not eliminate short-term PM2.5 exceedances during peak construction and dry summer conditions.'],
+['r3','r','Reduced Access to Traditional Lands','Even with access corridors maintained, the overall footprint of the mine expansion will permanently reduce the area available for traditional harvesting and cultural practices.']
+].map(([id,t,label,desc])=>({id,t,label,desc}));
+const E=[
+['p1','a1','high','The mine expansion requires large-scale site clearing as a primary construction activity.'],
+['p1','a2','high','Expanded mining operations increase tailings volume, requiring enhanced pond management.'],
+['p1','a3','moderate','Construction workforce, equipment delivery, and ore transport generate additional road traffic.'],
+['a1','v1','high','Vegetation removal may increase sedimentation and alter hydrology in salmon-bearing streams.'],
+['a1','v3','moderate','Clearing activities may disturb areas of cultural significance and traditional harvesting grounds.'],
+['a2','v1','high','Potential seepage or discharge from the tailings facility could affect downstream water quality in salmon habitat.'],
+['a2','v2','low','Dust from dried tailings surfaces and volatile compounds may affect local air quality.'],
+['a3','v2','moderate','Diesel emissions and road dust from heavy vehicles contribute to particulate matter and NOx levels.'],
+['a3','v3','low','Road traffic may impede access to traditional territories and create noise disturbance in culturally sensitive areas.'],
+['v1','m1','high','Riparian buffers and native replanting directly address sedimentation and hydrological changes threatening salmon spawning habitat.'],
+['v1','m4','high','Groundwater interception prevents contaminated tailings seepage from reaching salmon-bearing streams.'],
+['v2','m2','moderate','Dust suppression on haul roads and tailings surfaces targets the primary sources of particulate emissions.'],
+['v3','m3','moderate','First Nations monitors and maintained access corridors address impacts to traditional territories and cultural practices.'],
+['m1','r1','low','Riparian setbacks reduce but cannot fully eliminate localized changes in stream temperature and substrate near the project footprint.'],
+['m4','r1','low','Interception wells capture most seepage, but trace-level water quality changes may persist in nearby surface water.'],
+['m2','r2','low','Suppression measures reduce average particulate levels significantly but cannot prevent short-term exceedances during peak activity or dry weather.'],
+['m3','r3','moderate','Access plans and monitoring mitigate disruption but the mine footprint permanently reduces available traditional use area.']
+].map(([s,t,w,d],i)=>({i,s,t,w,d}));
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const W={high:3.5,moderate:2.2,low:1.2};
+const map=document.getElementById('map'),svg=document.getElementById('wires'),sheet=document.getElementById('sheet'),body=document.getElementById('sheetBody');
+let sel=null;
+
+if(0)document.getElementById('stages').innerHTML=TIERS.map(([t,name])=>{const n=N.filter(x=>x.t===t).length;return `<span><i style="background:var(--${{p:'project',a:'activity',v:'vec',m:'mitigation',r:'residual'}[t]})"></i>${t==='p'?name:n+' '+(t==='m'?'mitigation measures':name.charAt(0).toLowerCase()+name.slice(1))}</span>`}).join('');
+if(0)document.getElementById('tiers').innerHTML=TIERS.map(([t,name])=>{const ns=N.filter(x=>x.t===t);return `<section class="tier ${t}"><h2>${name}</h2><div class="row" style="--n:${ns.length}">${ns.map(n=>`<button class="node ${t}" id="n-${n.id}" data-id="${n.id}">${n.label}</button>`).join('')}</div></section>`}).join('');
+const trace=document.getElementById('trace');
+if(0)trace.insertAdjacentHTML('beforeend',N.filter(n=>n.t==='v').map(n=>`<button data-id="${n.id}">${n.label}</button>`).join(''));
+
+function walk(id,dir,out=new Set()){for(const e of E){const[a,b]=dir?[e.s,e.t]:[e.t,e.s];if(a===id&&!out.has(b)){out.add(b);walk(b,dir,out)}}return out}
+
+function draw(){
+ const r0=map.getBoundingClientRect(),wide=innerWidth>=900;
+ svg.innerHTML=E.map(e=>{
+  const a=document.getElementById('n-'+e.s).getBoundingClientRect(),b=document.getElementById('n-'+e.t).getBoundingClientRect();
+  let d;
+  if(wide){const x1=a.right-r0.left,y1=a.top+a.height/2-r0.top,x2=b.left-r0.left,y2=b.top+b.height/2-r0.top,m=(x2-x1)/2;d=`M${x1},${y1}C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`}
+  else{const x1=a.left+a.width/2-r0.left,y1=a.bottom-r0.top,x2=b.left+b.width/2-r0.left,y2=b.top-r0.top,m=(y2-y1)/2;d=`M${x1},${y1}C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
+  return `<path id="e-${e.i}" d="${d}" stroke-width="${W[e.w]}"/>`}).join('');
+ paint();
+}
+const ro=new ResizeObserver(draw);ro.observe(map);
+
+function paint(){
+ map.classList.toggle('dim',!!sel);
+ const lit=sel?new Set([sel,...walk(sel,1),...walk(sel,0)]):new Set();
+ document.querySelectorAll('.node').forEach(b=>{b.classList.toggle('lit',lit.has(b.dataset.id));b.classList.toggle('sel',b.dataset.id===sel)});
+ E.forEach(e=>{const p=document.getElementById('e-'+e.i);if(!p)return;const on=lit.has(e.s)&&lit.has(e.t);p.classList.toggle('lit',on);p.style.stroke=on?`var(--${{p:'project',a:'activity',v:'vec',m:'mitigation',r:'residual'}[byId[e.s].t]})`:''});
+ trace.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===sel));
+ const hint=document.getElementById('hint');
+ if(sel){const c={a:0,v:0,m:0,r:0};lit.forEach(id=>{const t=byId[id].t;if(t in c)c[t]++});
+  const s=(n,w,pl)=>n?`${n} ${n>1?pl:w}`:null;
+  hint.textContent='This pathway: '+[s(c.a,'activity','activities'),s(c.v,'receptor','receptors'),s(c.m,'mitigation measure','mitigation measures'),s(c.r,'residual effect','residual effects')].filter(Boolean).join(' → ');}
+ else hint.textContent='Line thickness shows the strength of each link.';
+}
+
+function open(id){
+ sel=id;const n=byId[id];
+ const cls={p:'p',a:'a',v:'v',m:'m',r:'r'}[n.t];
+ sheet.className='open '+cls;
+ const li=(e,other)=>`<button class="link" data-id="${other.id}"><strong>${other.label}<span class="w w-${e.w}">${e.w}</span></strong><span>${e.d}</span></button>`;
+ const up=E.filter(e=>e.t===id),dn=E.filter(e=>e.s===id);
+ body.innerHTML=`<div class="k">${T[n.t]}</div><h3>${n.label}</h3><p>${n.desc}</p>`+
+  (up.length?`<h4>Caused by</h4>${up.map(e=>li(e,byId[e.s])).join('')}`:'')+
+  (dn.length?`<h4>${n.t==='v'?'Addressed by':n.t==='m'?'Leaves':'Leads to'}</h4>${dn.map(e=>li(e,byId[e.t])).join('')}`:'');
+ body.scrollTop=0;sheet.scrollTop=0;
+ paint();
+}
+function close(){sel=null;sheet.classList.remove('open');paint()}
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-id]');
+ if(b){ev.stopPropagation();const id=b.dataset.id;(id===sel&&!b.classList.contains('link'))?close():open(id);return}
+ if(ev.target.closest('#close')||!ev.target.closest('#sheet'))close();
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
+draw();
+}
+</script>
+</body>
+</html>
