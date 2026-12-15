@@ -65,6 +65,43 @@ header p{margin:0;color:#d7e6f4;max-width:60ch;font-size:15px}
 .w-high{color:var(--residual)}.w-moderate{color:var(--activity)}.w-low{color:var(--mute)}
 #chain{font-size:14px;margin:0 0 4px;color:var(--mute)}
 footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.views a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35)}
+.views a[aria-current]{background:#fff;color:var(--band);border-color:#fff}
+.views a:focus-visible{outline:3px solid #9cc3e6;outline-offset:2px}
+.askrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 6px}
+.askbtn,.btns button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;cursor:pointer;border:1.5px solid var(--c,var(--project));background:transparent;color:var(--ink)}
+.askbtn{background:var(--c);border-color:var(--c);color:#fff}
+.askrow a{font-size:14px;color:var(--ink)}
+#ask{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#ask[hidden]{display:none}
+#ask .card{background:var(--card);color:var(--ink);border-radius:14px;border-top:5px solid var(--c);padding:20px 22px;width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#ask h3{font-size:22px;margin:0 0 2px}
+#ask .about{margin:0 0 14px;color:var(--mute);font-size:14px}
+#ask label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
+#ask label span{font-weight:400;color:var(--mute)}
+#ask input,#ask textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:9px 11px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#ask input:focus,#ask textarea:focus{outline:none;border-color:var(--c)}
+#ask textarea{resize:vertical;min-height:96px}
+.note{font-size:13px;color:var(--mute);margin:0 0 14px}
+.note a{color:inherit}
+.err{color:var(--residual);font-size:14px;margin:-4px 0 12px}
+.btns{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btns .primary{background:var(--c);border-color:var(--c);color:#fff}
+#qaView{max-width:860px;margin:0 auto;padding:22px 16px 48px}
+#qaView h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+#qaView .lead{margin:0 0 16px;color:var(--mute);font-size:15px}
+.qabar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 14px;font-size:14px}
+.qabar select{font:inherit;font-size:16px;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
+.qa{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:14px 16px;margin:0 0 12px;background:var(--card)}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--mute)}
+.chip{font:inherit;font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer;min-height:30px}
+.qa .q{margin:8px 0 0;font-size:16px;font-weight:600}
+.ans{margin-top:10px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.ans b{font-size:13px}
+.ans p{margin:2px 0 0;font-size:15px}
+.pend{margin-top:8px;font-size:13px;font-weight:600;color:var(--activity)}
+.mine{margin-top:6px;font-size:12px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -72,10 +109,12 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 <header><div class="wrap">
  <small>Pathways of Effect · interactive assessment demo</small>
  <h1>Goldstream Mine Expansion</h1>
- <p>Every project activity traced through the receptors it touches, the mitigation that responds, and the effects that remain. Tap anything to follow its pathway.</p>
+ <p>Every project activity traced through the receptors it touches, the mitigation that responds, and the effects that remain. Tap anything to follow its pathway, or ask the project team a question about it.</p>
  <div class="stages" id="stages"><span><i style="background:var(--project)"></i>Project</span><span><i style="background:var(--activity)"></i>3 activities</span><span><i style="background:var(--vec)"></i>3 receptors (VECs)</span><span><i style="background:var(--mitigation)"></i>4 mitigation measures</span><span><i style="background:var(--residual)"></i>3 residual effects</span></div>
+ <nav class="views"><a href="#" id="navMap" aria-current="page">Pathway diagram</a><a href="#qa" id="navQa">Questions &amp; answers</a></nav>
 </div></header>
 
+<div id="diagramView">
 <div class="trace" id="trace"><b>Trace a receptor</b><button data-id="v1">Coho Salmon Habitat</button><button data-id="v2">Air Quality</button><button data-id="v3">Indigenous Land Use</button></div>
 <div id="nojs">Static view. For tap-to-trace pathways, open this file in Safari or Chrome.</div>
 <div id="hint">Line thickness shows the strength of each link.</div>
@@ -84,6 +123,34 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
  <svg id="wires" aria-hidden="true"></svg>
  <div class="tiers" id="tiers"><section class="tier p"><h2>Project</h2><div class="row" style="--n:1"><button class="node p" id="n-p1" data-id="p1">Goldstream Mine Expansion</button></div></section><section class="tier a"><h2>Activities</h2><div class="row" style="--n:3"><button class="node a" id="n-a1" data-id="a1">Site Clearing</button><button class="node a" id="n-a2" data-id="a2">Tailings Pond Operation</button><button class="node a" id="n-a3" data-id="a3">Increased Traffic</button></div></section><section class="tier v"><h2>Receptors (VECs)</h2><div class="row" style="--n:3"><button class="node v" id="n-v1" data-id="v1">Coho Salmon Habitat</button><button class="node v" id="n-v2" data-id="v2">Air Quality</button><button class="node v" id="n-v3" data-id="v3">Indigenous Land Use</button></div></section><section class="tier m"><h2>Mitigation</h2><div class="row" style="--n:4"><button class="node m" id="n-m1" data-id="m1">Riparian Setback &amp; Revegetation</button><button class="node m" id="n-m4" data-id="m4">Tailings Seepage Interception</button><button class="node m" id="n-m2" data-id="m2">Dust Suppression Program</button><button class="node m" id="n-m3" data-id="m3">Cultural Monitoring &amp; Access Plan</button></div></section><section class="tier r"><h2>Residual effects</h2><div class="row" style="--n:3"><button class="node r" id="n-r1" data-id="r1">Minor Habitat Alteration</button><button class="node r" id="n-r2" data-id="r2">Periodic Dust Exceedances</button><button class="node r" id="n-r3" data-id="r3">Reduced Access to Traditional Lands</button></div></section></div>
 </main>
+</div>
+
+<section id="qaView" hidden>
+ <h2>Questions &amp; answers</h2>
+ <p class="lead">Questions from the public about the Goldstream Mine Expansion, with responses from the project team. Click an element to see it on the pathway diagram.</p>
+ <div class="qabar"><label>Show <select id="qaFilter"></select></label><span id="qaCount"></span></div>
+ <div id="qaList"></div>
+ <p class="note">Sample questions and responses for demonstration.</p>
+</section>
+
+<div id="ask" hidden>
+ <form class="card" id="askForm" novalidate>
+  <h3>Ask a question</h3>
+  <p class="about" id="askAbout"></p>
+  <label>Your name <span>(optional)</span><input id="fName" autocomplete="given-name" placeholder="Leave blank to post as Anonymous"></label>
+  <label>Your question<textarea id="fQ" rows="4"></textarea></label>
+  <label>How can we reach you? <span>(optional)</span><input id="fC" autocomplete="email" placeholder="Email or phone"></label>
+  <p class="err" id="fErr" hidden>Please type your question first.</p>
+  <p class="note">Every question is answered publicly on the <a href="#qa" id="askQaLink">Questions &amp; answers</a> page. Your contact details are never published.</p>
+  <div class="btns"><button type="button" id="askCancel">Cancel</button><button type="submit" class="primary">Submit question</button></div>
+ </form>
+ <div class="card" id="askDone" hidden>
+  <h3>Thanks, your question is in</h3>
+  <p>It's now listed on the Questions &amp; answers page. The project team's response will appear there.</p>
+  <p class="note">Demo only: your question is saved in this browser and isn't sent anywhere.</p>
+  <div class="btns"><button type="button" id="doneClose">Close</button><button type="button" class="primary" id="doneQa">View Q&amp;A page</button></div>
+ </div>
+</div>
 
 <footer>Sample project for demonstration. Built with the Pathways of Effect prototype.</footer>
 
@@ -137,6 +204,67 @@ const W={high:3.5,moderate:2.2,low:1.2};
 const map=document.getElementById('map'),svg=document.getElementById('wires'),sheet=document.getElementById('sheet'),body=document.getElementById('sheetBody');
 let sel=null;
 
+const QA=[
+['v1','','2026-10-14','How will you know whether the riparian buffers are actually working? Will monitoring results be shared?','Turbidity and stream temperature will be monitored upstream and downstream of the footprint throughout construction. Results will be posted to this page every quarter.'],
+['a3','Dave','2026-10-22','Will haul trucks be on the highway during school bus hours?','The draft traffic management plan keeps haul trucks off the highway from 7:30 to 8:30 am and 2:45 to 3:45 pm on school days. The draft will be posted here for comment before it is finalized.'],
+['r2','Priya','2026-11-03','What does "periodic" mean here? How many days a year are we talking about?','Modelling predicts short-term PM2.5 exceedances on a small number of days during peak construction, mostly in dry summer weather. Real-time monitors at the nearest homes will trigger extra dust suppression when levels start to rise.'],
+['v3','','2026-11-09','Were local First Nations involved in choosing the access corridors, or only consulted afterwards?','Corridor locations are being set together with First Nations land users through the Cultural Monitoring & Access Plan working group, before final design.'],
+['m4','Tom','2026-11-18','What happens to the interception wells after the mine closes?','They stay in operation through closure until monitoring shows seepage meets water quality objectives. Their operation is part of the closure plan and its financial security.'],
+['a1','Kelly','2026-11-27','Will the topsoil be saved for reclamation?','Yes. Topsoil will be salvaged, stockpiled separately and seeded to prevent erosion, then reused during reclamation.'],
+['v2','','2026-12-05','Is there somewhere to see the air monitoring data as it comes in?',''],
+['p1','Marie','2026-12-10','When is the next public open house?','']
+].map(([n,who,date,q,a])=>({n,who,date,q,a}));
+const KEY='poe-demo-questions';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>{const[y,m,dd]=d.split('-');return `${MON[m-1]} ${+dd}, ${y}`};
+const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+function mine(){try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a.filter(x=>x&&byId[x.n]):[]}catch(e){return[]}}
+function allQ(){return [...mine().map(x=>({...x,mine:1})).reverse(),...QA.slice().sort((a,b)=>b.date.localeCompare(a.date))]}
+let qaFilter='',askFor=null;
+const dv=document.getElementById('diagramView'),qv=document.getElementById('qaView'),ask=document.getElementById('ask'),form=document.getElementById('askForm'),done=document.getElementById('askDone');
+const sel_=document.getElementById('qaFilter');
+sel_.innerHTML='<option value="">All elements</option>'+N.map(n=>`<option value="${n.id}">${esc(T[n.t])}: ${esc(n.label)}</option>`).join('');
+sel_.addEventListener('change',()=>{qaFilter=sel_.value;renderQA()});
+function renderQA(){
+ sel_.value=qaFilter;
+ const list=allQ().filter(x=>!qaFilter||x.n===qaFilter);
+ const ans=list.filter(x=>x.a).length;
+ document.getElementById('qaCount').textContent=`${list.length} question${list.length===1?'':'s'} · ${ans} answered`;
+ document.getElementById('qaList').innerHTML=list.length?list.map(x=>{const n=byId[x.n];return `<article class="qa ${n.t}"><div class="qhead"><button class="chip" data-go="${n.id}">${esc(n.label)}</button><span>${esc(x.who||'Anonymous')} · ${fmt(x.date)}</span></div><p class="q">${esc(x.q)}</p>${x.a?`<div class="ans"><b>Project team response</b><p>${esc(x.a)}</p></div>`:'<div class="pend">Response pending</div>'}${x.mine?'<div class="mine">Your question · saved in this browser only</div>':''}</article>`}).join(''):'<p class="note">No questions about this element yet.</p>';
+}
+function route(){
+ const qa=location.hash==='#qa';
+ dv.hidden=qa;qv.hidden=!qa;
+ document.getElementById('navMap').toggleAttribute('aria-current',!qa);
+ document.getElementById('navQa').toggleAttribute('aria-current',qa);
+ if(qa){close();renderQA();scrollTo(0,0)}else draw();
+}
+function openAsk(id){
+ askFor=id;const n=byId[id];
+ ask.className={p:'p',a:'a',v:'v',m:'m',r:'r'}[n.t];
+ document.getElementById('askAbout').textContent='About: '+n.label;
+ form.reset();document.getElementById('fErr').hidden=true;
+ form.hidden=false;done.hidden=true;ask.hidden=false;
+ document.getElementById('fName').focus();
+}
+function closeAsk(){ask.hidden=true}
+form.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const q=document.getElementById('fQ').value.trim();
+ if(!q){document.getElementById('fErr').hidden=false;document.getElementById('fQ').focus();return}
+ const a=mine();a.push({n:askFor,who:document.getElementById('fName').value.trim().slice(0,60),date:today(),q:q.slice(0,1000),a:''});
+ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){QA.unshift({n:askFor,who:document.getElementById('fName').value.trim(),date:today(),q,a:''})}
+ form.hidden=true;done.hidden=false;
+ if(sel)open(sel);
+});
+document.getElementById('askCancel').addEventListener('click',closeAsk);
+document.getElementById('doneClose').addEventListener('click',closeAsk);
+document.getElementById('doneQa').addEventListener('click',()=>{closeAsk();qaFilter='';location.hash='qa'});
+document.getElementById('askQaLink').addEventListener('click',()=>{closeAsk();qaFilter=''});
+ask.addEventListener('click',ev=>{if(ev.target===ask)closeAsk()});
+addEventListener('hashchange',route);
+
 if(0)document.getElementById('stages').innerHTML=TIERS.map(([t,name])=>{const n=N.filter(x=>x.t===t).length;return `<span><i style="background:var(--${{p:'project',a:'activity',v:'vec',m:'mitigation',r:'residual'}[t]})"></i>${t==='p'?name:n+' '+(t==='m'?'mitigation measures':name.charAt(0).toLowerCase()+name.slice(1))}</span>`}).join('');
 if(0)document.getElementById('tiers').innerHTML=TIERS.map(([t,name])=>{const ns=N.filter(x=>x.t===t);return `<section class="tier ${t}"><h2>${name}</h2><div class="row" style="--n:${ns.length}">${ns.map(n=>`<button class="node ${t}" id="n-${n.id}" data-id="${n.id}">${n.label}</button>`).join('')}</div></section>`}).join('');
 const trace=document.getElementById('trace');
@@ -176,6 +304,7 @@ function open(id){
  const li=(e,other)=>`<button class="link" data-id="${other.id}"><strong>${other.label}<span class="w w-${e.w}">${e.w}</span></strong><span>${e.d}</span></button>`;
  const up=E.filter(e=>e.t===id),dn=E.filter(e=>e.s===id);
  body.innerHTML=`<div class="k">${T[n.t]}</div><h3>${n.label}</h3><p>${n.desc}</p>`+
+  (()=>{const c=allQ().filter(x=>x.n===id).length;return `<div class="askrow"><button class="askbtn" data-ask="${id}">Ask a question about this</button>${c?`<a href="#qa" data-qa="${id}">${c} question${c>1?'s':''} on the Q&amp;A page</a>`:''}</div>`})()+
   (up.length?`<h4>Caused by</h4>${up.map(e=>li(e,byId[e.s])).join('')}`:'')+
   (dn.length?`<h4>${n.t==='v'?'Addressed by':n.t==='m'?'Leaves':'Leads to'}</h4>${dn.map(e=>li(e,byId[e.t])).join('')}`:'');
  body.scrollTop=0;sheet.scrollTop=0;
@@ -184,12 +313,17 @@ function open(id){
 function close(){sel=null;sheet.classList.remove('open');paint()}
 
 document.addEventListener('click',ev=>{
+ if(ev.target.closest('#ask'))return;
+ const ak=ev.target.closest('[data-ask]');if(ak){openAsk(ak.dataset.ask);return}
+ const ql=ev.target.closest('[data-qa]');if(ql){qaFilter=ql.dataset.qa;if(location.hash==='#qa')renderQA();return}
+ const go=ev.target.closest('[data-go]');if(go){const id=go.dataset.go;location.hash='';setTimeout(()=>open(id),60);return}
+ if(ev.target.closest('header,#qaView'))return;
  const b=ev.target.closest('[data-id]');
  if(b){ev.stopPropagation();const id=b.dataset.id;(id===sel&&!b.classList.contains('link'))?close():open(id);return}
  if(ev.target.closest('#close')||!ev.target.closest('#sheet'))close();
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
-draw();
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!ask.hidden)closeAsk();else close()}});
+route();
 }
 </script>
 </body>
