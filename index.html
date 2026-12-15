@@ -91,8 +91,26 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 #qaView{max-width:860px;margin:0 auto;padding:22px 16px 48px}
 #qaView h2{font-size:30px;line-height:1.1;margin:0 0 6px}
 #qaView .lead{margin:0 0 16px;color:var(--mute);font-size:15px}
-.qabar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 14px;font-size:14px}
-.qabar select{font:inherit;font-size:16px;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
+.qabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;position:relative}
+.dd{position:relative}
+.dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:42px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--c);background:var(--card);font-size:14px;font-weight:600;color:var(--ink);user-select:none}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px;opacity:.6}
+.dd summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.dd[open] summary{background:var(--c);color:#fff}
+.ddc:empty{display:none}
+.ddc{background:var(--c);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;min-width:20px;text-align:center}
+.dd[open] .ddc{background:#fff;color:var(--c)}
+.ddp{position:absolute;z-index:6;top:calc(100% + 6px);left:0;width:290px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px}
+.ddp label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;font-size:15px;cursor:pointer}
+.ddp label:hover{background:var(--bg)}
+.ddp input{width:18px;height:18px;accent-color:var(--c);margin:0;flex:none}
+.ddq{margin-left:auto;color:var(--mute);font-size:13px}
+.ddclear{display:block;width:100%;margin-top:4px;padding:10px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.qameta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:14px;margin:0 0 14px}
+.unsel{font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:0;background:var(--c);color:#fff;cursor:pointer;min-height:30px}
+#qaClear{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:32px;padding:0 4px}
+@media(max-width:600px){.dd{position:static}}
 .qa{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:14px 16px;margin:0 0 12px;background:var(--card)}
 .qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--mute)}
 .chip{font:inherit;font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer;min-height:30px}
@@ -175,7 +193,8 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 <section id="qaView" hidden>
  <h2>Questions &amp; answers</h2>
  <p class="lead">Questions from the public about the Goldstream Mine Expansion, with responses from the project team. Click an element to see it on the pathway diagram.</p>
- <div class="qabar"><label>Show <select id="qaFilter"></select></label><span id="qaCount"></span></div>
+ <div class="qabar" id="qaBar" aria-label="Filter questions"></div>
+ <div class="qameta"><span id="qaCount"></span><span id="qaChips"></span><button type="button" id="qaClear" hidden>Clear all filters</button></div>
  <div id="qaList"></div>
  <p class="note">Sample questions and responses for demonstration.</p>
 </section>
@@ -272,17 +291,27 @@ const fmt=d=>{const[y,m,dd]=d.split('-');return `${MON[m-1]} ${+dd}, ${y}`};
 const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 function mine(){try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a.filter(x=>x&&byId[x.n]):[]}catch(e){return[]}}
 function allQ(){return [...mine().map(x=>({...x,mine:1})).reverse(),...QA.slice().sort((a,b)=>b.date.localeCompare(a.date))]}
-let qaFilter='',askFor=null;
+let qaSel=new Set(),askFor=null;
 const dv=document.getElementById('diagramView'),qv=document.getElementById('qaView'),ask=document.getElementById('ask'),form=document.getElementById('askForm'),done=document.getElementById('askDone');
-const sel_=document.getElementById('qaFilter');
-sel_.innerHTML='<option value="">All elements</option>'+N.map(n=>`<option value="${n.id}">${esc(T[n.t])}: ${esc(n.label)}</option>`).join('');
-sel_.addEventListener('change',()=>{qaFilter=sel_.value;renderQA()});
+const qaBar=document.getElementById('qaBar');
+qaBar.innerHTML=TIERS.map(([t,name])=>`<details class="dd ${t}"><summary>${name}<b class="ddc"></b></summary><div class="ddp">${N.filter(n=>n.t===t).map(n=>`<label><input type="checkbox" value="${n.id}">${esc(n.label)}<span class="ddq" data-cq="${n.id}"></span></label>`).join('')}<button type="button" class="ddclear" data-clear="${t}">Clear</button></div></details>`).join('');
+qaBar.addEventListener('change',ev=>{const c=ev.target;if(c.type!=='checkbox')return;c.checked?qaSel.add(c.value):qaSel.delete(c.value);renderQA()});
+qaBar.addEventListener('toggle',ev=>{if(ev.target.open)qaBar.querySelectorAll('details[open]').forEach(d=>{if(d!==ev.target)d.open=false})},true);
+qaBar.addEventListener('click',ev=>{const c=ev.target.closest('[data-clear]');if(!c)return;N.filter(n=>n.t===c.dataset.clear).forEach(n=>qaSel.delete(n.id));renderQA()});
+document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))qaBar.querySelectorAll('details[open]').forEach(d=>d.open=false)});
+document.getElementById('qaChips').addEventListener('click',ev=>{const u=ev.target.closest('[data-unsel]');if(u){qaSel.delete(u.dataset.unsel);renderQA()}});
+document.getElementById('qaClear').addEventListener('click',()=>{qaSel.clear();renderQA()});
 function renderQA(){
- sel_.value=qaFilter;
- const list=allQ().filter(x=>!qaFilter||x.n===qaFilter);
+ const all=allQ();
+ qaBar.querySelectorAll('input').forEach(i=>i.checked=qaSel.has(i.value));
+ qaBar.querySelectorAll('.dd').forEach(d=>{const k=[...d.querySelectorAll('input')].filter(i=>i.checked).length;d.querySelector('.ddc').textContent=k||''});
+ qaBar.querySelectorAll('[data-cq]').forEach(e=>{const k=all.filter(x=>x.n===e.dataset.cq).length;e.textContent=k?k:''});
+ document.getElementById('qaChips').innerHTML=N.filter(n=>qaSel.has(n.id)).map(n=>`<button type="button" class="unsel ${n.t}" data-unsel="${n.id}" aria-label="Remove filter ${esc(n.label)}">${esc(n.label)} \u00d7</button>`).join(' ');
+ document.getElementById('qaClear').hidden=!qaSel.size;
+ const list=all.filter(x=>!qaSel.size||qaSel.has(x.n));
  const ans=list.filter(x=>x.a).length;
- document.getElementById('qaCount').textContent=`${list.length} question${list.length===1?'':'s'} · ${ans} answered`;
- document.getElementById('qaList').innerHTML=list.length?list.map(x=>{const n=byId[x.n];return `<article class="qa ${n.t}"><div class="qhead"><button class="chip" data-go="${n.id}">${esc(n.label)}</button><span>${esc(x.who||'Anonymous')} · ${fmt(x.date)}</span></div><p class="q">${esc(x.q)}</p>${x.a?`<div class="ans"><b>Project team response</b><p>${esc(x.a)}</p></div>`:'<div class="pend">Response pending</div>'}${x.mine?'<div class="mine">Your question · saved in this browser only</div>':''}</article>`}).join(''):'<p class="note">No questions about this element yet.</p>';
+ document.getElementById('qaCount').textContent=(qaSel.size?`Showing ${list.length} of ${all.length} questions`:`${list.length} question${list.length===1?'':'s'}`)+` · ${ans} answered`+(qaSel.size?':':'');
+ document.getElementById('qaList').innerHTML=list.length?list.map(x=>{const n=byId[x.n];return `<article class="qa ${n.t}"><div class="qhead"><button class="chip" data-go="${n.id}">${esc(n.label)}</button><span>${esc(x.who||'Anonymous')} · ${fmt(x.date)}</span></div><p class="q">${esc(x.q)}</p>${x.a?`<div class="ans"><b>Project team response</b><p>${esc(x.a)}</p></div>`:'<div class="pend">Response pending</div>'}${x.mine?'<div class="mine">Your question · saved in this browser only</div>':''}</article>`}).join(''):'<p class="note">No questions match these filters yet.</p>';
 }
 function route(){
  const v=location.hash==='#qa'?'qa':location.hash==='#ama'?'ama':'map';
@@ -311,8 +340,8 @@ form.addEventListener('submit',ev=>{
 });
 document.getElementById('askCancel').addEventListener('click',closeAsk);
 document.getElementById('doneClose').addEventListener('click',closeAsk);
-document.getElementById('doneQa').addEventListener('click',()=>{closeAsk();qaFilter='';location.hash='qa'});
-document.getElementById('askQaLink').addEventListener('click',()=>{closeAsk();qaFilter=''});
+document.getElementById('doneQa').addEventListener('click',()=>{closeAsk();qaSel.clear();location.hash='qa'});
+document.getElementById('askQaLink').addEventListener('click',()=>{closeAsk();qaSel.clear()});
 ask.addEventListener('click',ev=>{if(ev.target===ask)closeAsk()});
 
 const SC=[
@@ -408,7 +437,7 @@ function openEdge(i){
 document.addEventListener('click',ev=>{
  if(ev.target.closest('#ask'))return;
  const ak=ev.target.closest('[data-ask]');if(ak){openAsk(ak.dataset.ask);return}
- const ql=ev.target.closest('[data-qa]');if(ql){qaFilter=ql.dataset.qa;if(location.hash==='#qa')renderQA();return}
+ const ql=ev.target.closest('[data-qa]');if(ql){qaSel=new Set([ql.dataset.qa]);if(location.hash==='#qa')renderQA();return}
  const go=ev.target.closest('[data-go]');if(go){const id=go.dataset.go;location.hash='';setTimeout(()=>open(id),60);return}
  const sg=ev.target.closest('[data-sugg]');if(sg){const i=+sg.dataset.sugg;askBot(SC[i].q,SC[i],i);return}
  const hd=ev.target.closest('[data-handoff]');if(hd){const h=handQ[+hd.dataset.handoff];openAsk(h.n);document.getElementById('fQ').value=h.q;return}
@@ -418,7 +447,7 @@ document.addEventListener('click',ev=>{
  if(b){ev.stopPropagation();const id=b.dataset.id;(id===sel&&!b.classList.contains('link'))?close():open(id);return}
  if(ev.target.closest('#close')||!ev.target.closest('#sheet'))close();
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!ask.hidden)closeAsk();else close()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){qaBar.querySelectorAll('details[open]').forEach(d=>d.open=false);if(!ask.hidden)closeAsk();else close()}});
 close();route();
 }
 </script>
