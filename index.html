@@ -391,7 +391,7 @@ const STUDIES=[
  desc:'Two years of air monitoring before construction, so any future change can be measured against conditions today.',
  measure:['Fine particulate (PM2.5) and PM10','Nitrogen dioxide (NO2) and sulphur dioxide (SO2)','Dustfall','Wind speed and direction'],
  how:'Continuous monitors at four stations report every hour. Dustfall jars are changed monthly.',when:'Continuous for two years, 2027 to 2028.',
- months:[1,1,1,1,1,1,1,1,1,1,1,1],tl:'Continuous, all year',links:['v2'],yes:14,miss:5,
+ months:[1,1,1,1,1,1,1,1,1,1,1,1],tl:'Continuous, all year',yes:14,miss:5,
  st:[[548,404,'Riverton school','Added in draft v0.3 after community input. Measures PM2.5 and NO2 around the clock beside the elementary school.'],
   [75,148,'Elk Lake community','Measures PM2.5, PM10, NO2 and SO2. Upwind of the project for most of the year, so it also serves as a reference.'],
   [478,106,'North fence line','At the edge of the expansion, where any dust is likely to show up first.'],
@@ -400,7 +400,7 @@ const STUDIES=[
  desc:'Records today\u2019s sound levels where people live and spend time, so future project noise can be compared with them.',
  measure:['Sound levels over 24 hours, day and night','Low-frequency noise from heavy equipment','Ground vibration near the highway'],
  how:'Unattended two-week surveys at four locations, with short audio recordings to identify noise sources.',when:'Four two-week surveys a year: February, May, August and November.',
- months:[0,1,0,0,1,0,0,1,0,0,1,0],tl:'Two-week surveys, day and night',links:['v3','a3'],yes:9,miss:7,
+ months:[0,1,0,0,1,0,0,1,0,0,1,0],tl:'Two-week surveys, day and night',yes:9,miss:7,
  st:[[592,420,'Riverton (east)','Homes closest to the haul route through town.'],
   [118,196,'Elk Lake community','Background sound levels at the community.'],
   [300,478,'Highway 7 at haul road','Traffic noise and vibration where haul trucks join the highway.'],
@@ -409,7 +409,7 @@ const STUDIES=[
  desc:'Maps plant communities, rare plants and culturally important plants in and around the footprint, and in undisturbed reference areas.',
  measure:['Plant communities and ground cover','Rare plants','Culturally important plants, such as Labrador tea, blueberry and medicines','Invasive species'],
  how:'Permanent plots and walking surveys. Elk Lake land users guide the traditional plant surveys.',when:'Growing season, June to August, in 2027 and 2028.',
- months:[0,0,0,0,0,1,1,1,0,0,0,0],tl:'Growing season',links:['v3','a1'],yes:11,miss:3,
+ months:[0,0,0,0,0,1,1,1,0,0,0,0],tl:'Growing season',yes:11,miss:3,
  st:[[382,262,'Expansion footprint (south)','Plots inside the area that would be cleared.'],
   [480,212,'Expansion footprint (east)','Plots at the forest edge next to the expansion.'],
   [205,300,'Elk Lake harvesting area','Chosen with land users: a blueberry and Labrador tea harvesting area.'],
@@ -419,7 +419,7 @@ const STUDIES=[
  desc:'Describes how the Cedar Creek wetland works today: its water levels, water quality, plants and wildlife.',
  measure:['Water levels and flow','Water quality','Wetland plants','Breeding birds and amphibians'],
  how:'Water level loggers, seasonal water samples, plant plots, and dawn bird and evening frog surveys.',when:'April to October, with breeding surveys in May and June.',
- months:[0,0,0,1,1,1,1,1,1,1,0,0],tl:'Open-water season',links:['v1','v3'],yes:6,miss:8,
+ months:[0,0,0,1,1,1,1,1,1,1,0,0],tl:'Open-water season',yes:6,miss:8,
  st:[[572,182,'Cedar Creek wetland (inflow)','Where Cedar Creek enters the wetland.'],
   [644,206,'Cedar Creek wetland (outflow)','Where water leaves the wetland and rejoins the creek.'],
   [170,140,'Elk Lake fen (reference)','A similar wetland away from the project, used for comparison.'],
@@ -428,7 +428,7 @@ const STUDIES=[
  desc:'Documents fish, spawning areas and stream conditions in the Goldstream River and Cedar Creek, with a focus on Coho salmon.',
  measure:['Fish species and numbers','Coho spawning and rearing areas','Water temperature and sediment','Stream insects (food for fish)'],
  how:'Electrofishing and snorkel surveys, spawning walks in the fall, and year-round temperature loggers.',when:'April to November, with Coho spawning surveys in October and November.',
- months:[0,0,0,1,1,1,1,1,1,1,1,0],tl:'Field season',links:['v1'],yes:12,miss:4,
+ months:[0,0,0,1,1,1,1,1,1,1,1,0],tl:'Field season',yes:12,miss:4,
  st:[[212,146,'Upstream reference','Above the project, used for comparison.'],
   [365,302,'Below the plant site','The first site downstream of the plant.'],
   [574,68,'Cedar Creek','Rearing habitat for young Coho.'],
@@ -709,7 +709,6 @@ function panelStudy(){
  <h4>What we will measure</h4><ul>${s.measure.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
  <h4>How</h4><p>${esc(s.how)}</p><h4>When</h4><p>${esc(s.when)}</p>
  <h4>Monitoring locations</h4>${s.st.map((p,i)=>`<button class="link" data-st="${i}"><strong>${i+1}. ${esc(p[2])}</strong><span>${esc(p[3])}</span></button>`).join('')}
- <h4>Linked effects pathways</h4><div>${chips(s.links)}</div>
  <h4>Documents</h4><div class="docs">${s.docs.map(d=>`<span class="doc">${esc(d)}</span>`).join('')}</div>
  <div class="react"><b>Does this study plan cover what matters to you?</b><div class="btns"><button data-react="yes" aria-pressed="${mine==='yes'}">Yes, looks right</button><button data-react="miss" aria-pressed="${mine==='miss'}">Something\u2019s missing</button></div><div class="tally">${yes} say it looks right · ${miss} say something\u2019s missing (sample data${mine?', including you':''})</div></div>`;
 }
