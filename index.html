@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goldstream pathways of effect</title>
+<title>Goldstream project engagement</title>
 <meta name="claude:search" content="An interactive pathways-of-effect diagram for a sample mine expansion, tracing project activities through environmental receptors and mitigation to residual effects. Tap any element to light up its full causal chain and read how each link works. Clean five-colour flow diagram that stacks vertically on phones and runs left to right on wide screens. Similar to an environmental assessment effects pathway or cause-and-effect map.">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#111827;--mute:#6b7280;--line:#d1d5db;--card:#ffffff;--band:#0f2f4f;
---project:#1e40af;--activity:#b45309;--vec:#047857;--mitigation:#6d28d9;--residual:#be123c}
+--project:#1e40af;--activity:#b45309;--vec:#047857;--mitigation:#6d28d9;--residual:#be123c;--study:#0e7490;--alt:#9a3412;
+--land:#f5f2ea;--water:#9cc9e3;--waterink:#2f6f95;--wet:#cfe3c4;--wetline:#6f9a5c;--pit:#cfc9bd;--road:#a8957a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--mute:#8b949e;--line:#30363d;--card:#161b22;--band:#0a1c30;
---project:#60a5fa;--activity:#fbbf24;--vec:#34d399;--mitigation:#a78bfa;--residual:#fb7185}}
+--project:#60a5fa;--activity:#fbbf24;--vec:#34d399;--mitigation:#a78bfa;--residual:#fb7185;--study:#22d3ee;--alt:#fb923c;
+--land:#151b22;--water:#1f4a66;--waterink:#7fb6d9;--wet:#1f3324;--wetline:#4f7a43;--pit:#2c2f35;--road:#6b5d49}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--mute:#8b949e;--line:#30363d;--card:#161b22;--band:#0a1c30;
---project:#60a5fa;--activity:#fbbf24;--vec:#34d399;--mitigation:#a78bfa;--residual:#fb7185}
+--project:#60a5fa;--activity:#fbbf24;--vec:#34d399;--mitigation:#a78bfa;--residual:#fb7185;--study:#22d3ee;--alt:#fb923c;
+--land:#151b22;--water:#1f4a66;--waterink:#7fb6d9;--wet:#1f3324;--wetline:#4f7a43;--pit:#2c2f35;--road:#6b5d49}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 header{background:var(--band);color:#fff;padding:22px 16px 18px}
@@ -145,6 +148,103 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 .composer input{flex:1;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .composer input:focus{outline:none;border-color:var(--project)}
 .composer button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--project);color:#fff;cursor:pointer}
+.s{--c:var(--study)}.x{--c:var(--alt)}
+#exView{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+#exView h2.big{font-size:30px;line-height:1.1;margin:0 0 6px}
+#exView .lead{margin:0 0 16px;color:var(--mute);font-size:15px;max-width:72ch}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.topic{font:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:11px 14px 12px;display:flex;flex-direction:column;gap:2px}
+.topic em{font-style:normal;font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.topic b{font-size:17px;line-height:1.2}
+.topic span{font-size:13px;color:var(--mute)}
+.topic[aria-pressed=true]{background:color-mix(in srgb,var(--c) 10%,var(--card));border-color:var(--c)}
+.topic:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.topic:disabled{cursor:default;opacity:.55}
+.topic.pw{--c:var(--vec)}.topic.cl{--c:var(--mute)}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.subs button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}
+.subs button[aria-pressed=true]{background:var(--c);color:#fff}
+.exgrid{display:grid;gap:16px}
+@media(min-width:1000px){.exgrid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.expanel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.mapcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--land)}
+#exMap{display:block;width:100%;height:auto}
+.mapsvg .land{fill:var(--land)}.mapsvg .water{fill:var(--water)}.mapsvg .river{fill:none;stroke:var(--water);stroke-linecap:round}
+.mapsvg .wet{fill:var(--wet);stroke:var(--wetline);stroke-dasharray:3 3}
+.mapsvg .pit{fill:var(--pit)}.mapsvg .exp{fill:none;stroke:var(--mute);stroke-dasharray:5 4;stroke-width:1.5}
+.mapsvg .road{fill:none;stroke:var(--road);stroke-width:3;stroke-dasharray:7 5}.mapsvg .hwy{stroke:var(--road);stroke-width:5}
+.mapsvg .bld{fill:var(--mute);opacity:.7}.mapsvg .plant{fill:var(--pit);stroke:var(--mute)}
+.mapsvg text{fill:var(--mute);font-weight:600;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.mapsvg text.wl{fill:var(--waterink);font-style:italic}
+.mapsvg g[tabindex]{cursor:pointer}.mapsvg g[tabindex]:focus{outline:none}
+.mapsvg .st circle{fill:var(--study);stroke:#fff;stroke-width:2.5}
+.mapsvg .st text{fill:var(--ink)}.mapsvg .st text.num{fill:#fff;stroke:none;text-anchor:middle;font-weight:800}
+.mapsvg .st.on circle,.mapsvg .st:focus-visible circle{stroke:var(--ink);stroke-width:3.5}
+.mapsvg .opt path{fill:color-mix(in srgb,var(--alt) 25%,transparent);stroke:var(--alt);stroke-width:2.5;stroke-dasharray:7 4}
+.mapsvg .opt path.pipe{fill:none}
+.mapsvg .opt circle{fill:var(--alt);stroke:#fff;stroke-width:2.5}
+.mapsvg .opt text{fill:#fff;stroke:none;text-anchor:middle;font-weight:800}
+.mapsvg .opt.on path{fill:color-mix(in srgb,var(--alt) 45%,transparent);stroke-dasharray:none;stroke-width:3.5}
+.mapsvg .opt.on circle,.mapsvg .opt:focus-visible circle{stroke:var(--ink);stroke-width:3.5}
+.mapsvg .opt.off{opacity:.4}
+.expanel{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 20px}
+.expanel .k{font-size:13px;font-weight:650;color:var(--c)}
+.expanel h3{font-size:21px;line-height:1.15;margin:2px 0 6px}
+.expanel p{margin:0 0 10px;font-size:15px}
+.expanel h4{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 6px}
+.expanel ul{margin:0 0 8px;padding-left:20px;font-size:15px}
+.expanel .chip{margin:0 6px 6px 0}
+.status{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;background:#fff4d6;color:#5c4100;margin:0 0 10px}
+.docs{display:flex;flex-wrap:wrap;gap:6px}
+.doc{font-size:12.5px;padding:3px 9px;border-radius:6px;border:1px solid var(--line)}
+.back{font:inherit;font-size:14px;border:0;background:transparent;color:var(--c);font-weight:650;cursor:pointer;padding:4px 0;margin:0 0 6px}
+.react{margin-top:14px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.react>b{display:block;font-size:14px;margin-bottom:8px}
+.react .btns{justify-content:flex-start}
+.react .btns button[aria-pressed=true]{background:var(--c);color:#fff}
+.tally{font-size:13px;color:var(--mute);margin-top:8px}
+.pref{display:flex;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:14px;font-weight:600;text-align:left;padding:9px 12px;margin:0 0 6px;border-radius:8px;border:1.5px solid var(--c);color:var(--ink);cursor:pointer;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 24%,transparent) var(--p),transparent var(--p))}
+.pref.on{box-shadow:inset 0 0 0 2px var(--c)}
+.below{background:var(--card);border-top:1px solid var(--line);padding:10px 14px 12px}
+.below h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.tl,.ml{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.tl i{height:18px;border-radius:4px;background:var(--line);opacity:.5}
+.tl i.on{background:var(--c);opacity:1}
+.ml{font-size:11.5px;color:var(--mute);text-align:center;margin-top:3px}
+.tn{font-size:13px;color:var(--mute);margin:6px 0 0}
+.cmpw{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.cmp th,.cmp td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th button{font:inherit;font-weight:700;font-size:13.5px;border:1.5px solid var(--c);border-radius:8px;background:transparent;color:var(--ink);padding:4px 10px;cursor:pointer;text-align:left}
+.cmp th button[aria-pressed=true]{background:var(--c);color:#fff}
+.cmp .sel{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.cmp td:first-child{color:var(--mute);font-weight:600;width:24%}
+.rt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.rt-g{background:#15803d}.rt-f{background:#d97706}.rt-p{background:#be123c}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 6px}
+.th{position:relative;padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#000}
+.th svg{display:block;width:100%;height:100%}
+.th:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.th:hover svg{opacity:.9}
+.th .play{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(0,0,0,.55)}
+.th .play::after{content:'';position:absolute;left:15px;top:11px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.th .dur{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:4px}
+.smp{font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;background:#fff4d6;color:#5c4100;margin-left:6px}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(5,10,15,.9);display:flex;align-items:center;justify-content:center;padding:60px 8px 16px}
+#lb[hidden]{display:none}
+.lbbody{width:min(1000px,100%);color:#fff}
+.stage{position:relative;aspect-ratio:16/10;background:#000;border-radius:10px;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.hudsvg{pointer-events:none}
+.drone .land{fill:#6e8f5c}.drone text{display:none}.drone .water{fill:#4f8fb8}.drone .river{stroke:#4f8fb8}.drone .wet{fill:#9cbf86}.drone .pit{fill:#b9ae98}.drone .bld{fill:#e5e7eb;opacity:1}.drone .road{stroke:#c9b48a}.drone .hwy{stroke:#555}
+.vc{display:flex;align-items:center;gap:12px;margin-top:10px}
+.pp{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:14px;font-weight:700;cursor:pointer;flex:none}
+.bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25);cursor:pointer;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#fff;width:0}
+.vt{font-size:13px;font-variant-numeric:tabular-nums;color:#ddd}
+.cap{margin-top:10px}.cap b{display:block;font-size:17px}.cap span{font-size:13px;color:#cbd5e1}
+.cnt{font-size:12px;color:#94a3b8;margin-top:4px}
+.lbx{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.prev,.next{flex:none;width:40px;height:64px;border:0;background:transparent;color:#fff;font-size:44px;line-height:1;cursor:pointer}
 [hidden]{display:none!important}
 :where(#sheet){--c:var(--project)}
 .tiers{pointer-events:none}.node{pointer-events:auto}
@@ -168,12 +268,23 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 </head>
 <body>
 <header><div class="wrap">
- <small>Pathways of Effect · interactive assessment demo</small>
+ <small>Project engagement platform · interactive demo</small>
  <h1>Goldstream Mine Expansion</h1>
- <p>Every project activity traced through the receptors it touches, the mitigation that responds, and the effects that remain. Tap anything to follow its pathway, ask the project team a question, or chat with the project assistant.</p>
- <div class="stages" id="stages"><span><i style="background:var(--project)"></i>Project</span><span><i style="background:var(--activity)"></i>3 activities</span><span><i style="background:var(--vec)"></i>3 receptors (VECs)</span><span><i style="background:var(--mitigation)"></i>4 mitigation measures</span><span><i style="background:var(--residual)"></i>3 residual effects</span></div>
- <nav class="views"><a href="#" id="navMap" aria-current="page">Pathway diagram</a><a href="#qa" id="navQa">Questions &amp; answers</a><a href="#ama" id="navAma">Ask me anything</a></nav>
+ <p>Explore the draft study programs and project alternatives, follow how each activity could affect the land, water and people, and ask the project team anything.</p>
+ <div class="stages" id="stages" hidden><span><i style="background:var(--project)"></i>Project</span><span><i style="background:var(--activity)"></i>3 activities</span><span><i style="background:var(--vec)"></i>3 receptors (VECs)</span><span><i style="background:var(--mitigation)"></i>4 mitigation measures</span><span><i style="background:var(--residual)"></i>3 residual effects</span></div>
+ <nav class="views"><a href="#" id="navEx" aria-current="page">Explore</a><a href="#pathways" id="navMap">Effects pathways</a><a href="#qa" id="navQa">Questions &amp; answers</a><a href="#ama" id="navAma">Ask me anything</a></nav>
 </div></header>
+
+<section id="exView" hidden>
+ <h2 class="big">Explore the project</h2>
+ <p class="lead">Choose a topic to see it on the map. Tap anything to learn more, then tell the project team what you think or ask a question.</p>
+ <div class="topics" id="topics"></div>
+ <div class="subs" id="subs"></div>
+ <div class="exgrid">
+  <div class="mapcard" id="mapcard"><svg id="exMap" class="mapsvg" viewBox="0 0 800 500" role="img" aria-label="Map of the project area"></svg><div class="below" id="below"></div></div>
+  <aside class="expanel" id="exPanel" aria-live="polite"></aside>
+ </div>
+</section>
 
 <div id="diagramView">
 <div class="trace" id="trace"><b>Trace a receptor</b><button data-id="v1">Coho Salmon Habitat</button><button data-id="v2">Air Quality</button><button data-id="v3">Indigenous Land Use</button></div>
@@ -192,7 +303,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 
 <section id="qaView" hidden>
  <h2>Questions &amp; answers</h2>
- <p class="lead">Questions from the public about the Goldstream Mine Expansion, with responses from the project team. Click an element to see it on the pathway diagram.</p>
+ <p class="lead">Questions about the Goldstream Mine Expansion, its draft study programs and alternatives, with responses from the project team. Click a topic tag to see it in context.</p>
  <div class="qabar" id="qaBar" aria-label="Filter questions"></div>
  <div class="qameta"><span id="qaCount"></span><span id="qaChips"></span><button type="button" id="qaClear" hidden>Clear all filters</button></div>
  <div id="qaList"></div>
@@ -209,7 +320,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
 
 <div id="ask" hidden>
  <form class="card" id="askForm" novalidate>
-  <h3>Ask a question</h3>
+  <h3 id="askTitle">Ask a question</h3>
   <p class="about" id="askAbout"></p>
   <label>Your name <span>(optional)</span><input id="fName" autocomplete="given-name" placeholder="Leave blank to post as Anonymous"></label>
   <label>Your question<textarea id="fQ" rows="4"></textarea></label>
@@ -225,6 +336,8 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
   <div class="btns"><button type="button" id="doneClose">Close</button><button type="button" class="primary" id="doneQa">View Q&amp;A page</button></div>
  </div>
 </div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Media viewer"><button class="lbx" aria-label="Close">×</button><button class="prev" aria-label="Previous">‹</button><div class="lbbody"></div><button class="next" aria-label="Next">›</button></div>
 
 <footer>Sample project for demonstration. Built with the Pathways of Effect prototype.</footer>
 
@@ -270,6 +383,86 @@ const E=[
 ['m3','r3','moderate','Access plans and monitoring mitigate disruption but the mine footprint permanently reduces available traditional use area.']
 ].map(([s,t,w,d],i)=>({i,s,t,w,d}));
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const STUDIES=[
+{id:'s1',label:'Air quality',kind:'Terms of reference (TDR)',status:'Draft v0.3 · open for comment until Feb 28, 2027',docs:['TDR air quality v0.3','SOP-AQ-01 Continuous monitors','SOP-AQ-02 Dustfall'],
+ desc:'Two years of air monitoring before construction, so any future change can be measured against conditions today.',
+ measure:['Fine particulate (PM2.5) and PM10','Nitrogen dioxide (NO2) and sulphur dioxide (SO2)','Dustfall','Wind speed and direction'],
+ how:'Continuous monitors at four stations report every hour. Dustfall jars are changed monthly.',when:'Continuous for two years, 2027 to 2028.',
+ months:[1,1,1,1,1,1,1,1,1,1,1,1],tl:'Continuous, all year',links:['v2'],yes:14,miss:5,
+ st:[[548,404,'Riverton school','Added in draft v0.3 after community input. Measures PM2.5 and NO2 around the clock beside the elementary school.'],
+  [75,148,'Elk Lake community','Measures PM2.5, PM10, NO2 and SO2. Upwind of the project for most of the year, so it also serves as a reference.'],
+  [478,106,'North fence line','At the edge of the expansion, where any dust is likely to show up first.'],
+  [238,232,'Plant site weather station','Wind, temperature and rainfall, used to model how dust and emissions travel.']]},
+{id:'s2',label:'Noise',kind:'Standard operating procedure (SOP)',status:'Draft v1.0 · open for comment until Feb 28, 2027',docs:['SOP-NZ-01 Noise surveys','TDR noise and vibration v0.2'],
+ desc:'Records today\u2019s sound levels where people live and spend time, so future project noise can be compared with them.',
+ measure:['Sound levels over 24 hours, day and night','Low-frequency noise from heavy equipment','Ground vibration near the highway'],
+ how:'Unattended two-week surveys at four locations, with short audio recordings to identify noise sources.',when:'Four two-week surveys a year: February, May, August and November.',
+ months:[0,1,0,0,1,0,0,1,0,0,1,0],tl:'Two-week surveys, day and night',links:['v3','a3'],yes:9,miss:7,
+ st:[[592,420,'Riverton (east)','Homes closest to the haul route through town.'],
+  [118,196,'Elk Lake community','Background sound levels at the community.'],
+  [300,478,'Highway 7 at haul road','Traffic noise and vibration where haul trucks join the highway.'],
+  [690,362,'Riverside cabins','Recreational cabins on the Goldstream River.']]},
+{id:'s3',label:'Vegetation',kind:'Terms of reference (TDR)',status:'Draft v0.2 · open for comment until Mar 31, 2027',docs:['TDR vegetation and traditional plants v0.2','SOP-VG-01 Plot surveys'],
+ desc:'Maps plant communities, rare plants and culturally important plants in and around the footprint, and in undisturbed reference areas.',
+ measure:['Plant communities and ground cover','Rare plants','Culturally important plants, such as Labrador tea, blueberry and medicines','Invasive species'],
+ how:'Permanent plots and walking surveys. Elk Lake land users guide the traditional plant surveys.',when:'Growing season, June to August, in 2027 and 2028.',
+ months:[0,0,0,0,0,1,1,1,0,0,0,0],tl:'Growing season',links:['v3','a1'],yes:11,miss:3,
+ st:[[382,262,'Expansion footprint (south)','Plots inside the area that would be cleared.'],
+  [480,212,'Expansion footprint (east)','Plots at the forest edge next to the expansion.'],
+  [205,300,'Elk Lake harvesting area','Chosen with land users: a blueberry and Labrador tea harvesting area.'],
+  [215,38,'Northern reference area','An undisturbed area used for comparison.'],
+  [300,122,'North Valley','Surveyed because it is a candidate tailings location.']]},
+{id:'s4',label:'Wetlands',kind:'Terms of reference (TDR)',status:'Draft v0.1 · early draft, comments welcome',docs:['TDR wetlands v0.1','SOP-WT-01 Water levels and sampling'],
+ desc:'Describes how the Cedar Creek wetland works today: its water levels, water quality, plants and wildlife.',
+ measure:['Water levels and flow','Water quality','Wetland plants','Breeding birds and amphibians'],
+ how:'Water level loggers, seasonal water samples, plant plots, and dawn bird and evening frog surveys.',when:'April to October, with breeding surveys in May and June.',
+ months:[0,0,0,1,1,1,1,1,1,1,0,0],tl:'Open-water season',links:['v1','v3'],yes:6,miss:8,
+ st:[[572,182,'Cedar Creek wetland (inflow)','Where Cedar Creek enters the wetland.'],
+  [644,206,'Cedar Creek wetland (outflow)','Where water leaves the wetland and rejoins the creek.'],
+  [170,140,'Elk Lake fen (reference)','A similar wetland away from the project, used for comparison.'],
+  [520,262,'Seep zone below the pit','Small seeps that could be affected by pumping water out of the pit.']]},
+{id:'s5',label:'Fish and fish habitat',kind:'Terms of reference (TDR)',status:'Draft v0.3 · open for comment until Feb 28, 2027',docs:['TDR fish and fish habitat v0.3','SOP-FH-01 Electrofishing','SOP-FH-02 Spawning surveys'],
+ desc:'Documents fish, spawning areas and stream conditions in the Goldstream River and Cedar Creek, with a focus on Coho salmon.',
+ measure:['Fish species and numbers','Coho spawning and rearing areas','Water temperature and sediment','Stream insects (food for fish)'],
+ how:'Electrofishing and snorkel surveys, spawning walks in the fall, and year-round temperature loggers.',when:'April to November, with Coho spawning surveys in October and November.',
+ months:[0,0,0,1,1,1,1,1,1,1,1,0],tl:'Field season',links:['v1'],yes:12,miss:4,
+ st:[[212,146,'Upstream reference','Above the project, used for comparison.'],
+  [365,302,'Below the plant site','The first site downstream of the plant.'],
+  [574,68,'Cedar Creek','Rearing habitat for young Coho.'],
+  [748,406,'Downstream of Riverton','The furthest site, to track any effects downstream.']]}
+];
+const DECS=[
+{id:'d1',label:'Tailings storage location',desc:'Tailings are the finely ground rock left after ore is processed. They must be stored safely during mining and for the long term after closure. Three locations are being compared.',
+ crit:['New footprint','Nearest fish-bearing stream','Distance to Elk Lake community','Wetland affected','After closure','Relative cost'],
+ opts:[
+ {id:'x1',L:'A',label:'North Valley facility',d:'M230,22 L330,14 L348,72 L302,100 L238,88Z',lx:288,ly:56,votes:21,
+  desc:'A new dammed facility in the valley north of the pit.',pros:['Furthest from fish-bearing water','No wetland affected'],cons:['Largest new footprint','The dam needs monitoring for the long term'],
+  vals:[['210 ha','p'],['1.8 km','g'],['3.5 km','f'],['None','g'],['Dry cover; dam monitored long-term','f'],['$$','f']]},
+ {id:'x2',L:'B',label:'East Basin facility',d:'M622,68 L700,58 L722,118 L672,150 L618,128Z',lx:668,ly:102,votes:6,
+  desc:'A smaller facility in a natural basin east of the pit, near Cedar Creek.',pros:['Smallest facility footprint','Lowest cost'],cons:['Only 0.4 km from Cedar Creek','Affects about 12 ha of wetland'],
+  vals:[['160 ha','f'],['0.4 km','p'],['6 km','g'],['12 ha','p'],['Water cover; treatment long-term','p'],['$','g']]},
+ {id:'x3',L:'C',label:'In-pit disposal',d:'M350,150 L420,140 L445,185 L420,225 L360,222 L340,190Z',lx:392,ly:166,votes:34,
+  desc:'Tailings go back into the mined-out pit, with temporary storage until about year 6.',pros:['No new facility once the pit is available','Most stable long-term closure'],cons:['Needs temporary storage until about year 6','Highest cost'],
+  vals:[['None after year 6','g'],['0.9 km','f'],['4.5 km','f'],['None','g'],['Pit lake; most stable','g'],['$$$','p']]}]},
+{id:'d2',label:'Mine water discharge',desc:'Water that collects in the pit and at the plant site has to be managed. The options differ in where treated water goes.',
+ crit:['Receiving water','Effect on stream flows','Water quality risk','Wet-year contingency','Relative cost'],
+ opts:[
+ {id:'x4',L:'A',label:'Treat and discharge to the river',pipe:'M320,270 C360,290 400,300 430,312',lx:430,ly:312,votes:9,
+  desc:'Treated water is released through a diffuser into the Goldstream River below the plant.',pros:['The large river dilutes the discharge','River flows stay close to natural'],cons:['Discharges into Coho habitat'],
+  vals:[['Goldstream River','f'],['Minimal','g'],['Moderate','f'],['Good','g'],['$$','f']]},
+ {id:'x5',L:'B',label:'Treat and polish through the wetland',pipe:'M320,262 C420,262 520,232 600,196',lx:608,ly:192,votes:18,
+  desc:'Treated water passes through the Cedar Creek wetland for extra natural treatment.',pros:['Extra natural treatment','Keeps the wetland wet in dry years'],cons:['Changes the wetland\u2019s water levels','A smaller creek, so less dilution'],
+  vals:[['Cedar Creek wetland','p'],['Raises creek flows','f'],['Moderate','f'],['Limited','p'],['$','g']]},
+ {id:'x6',L:'C',label:'Zero discharge (recycle and store)',pipe:'M320,262 C340,240 360,200 384,176',lx:392,ly:166,votes:25,
+  desc:'All water is reused in the plant or stored in the pit. Nothing is released during operations.',pros:['No release during operations'],cons:['Less water reaching the river','Large storage needed for wet years'],
+  vals:[['None during operations','g'],['Reduces flows','p'],['Low','g'],['Depends on storage','p'],['$$$','p']]}]}
+];
+const SBY=Object.fromEntries(STUDIES.map(x=>[x.id,x])),DBY=Object.fromEntries(DECS.map(x=>[x.id,x])),OBY={};
+DECS.forEach(d=>d.opts.forEach(o=>{o.dec=d.id;OBY[o.id]=o}));
+const XE=[...STUDIES.map(x=>({id:x.id,t:'s',label:x.label+' study',desc:x.desc})),...DECS.flatMap(d=>[{id:d.id,t:'x',label:d.label,desc:d.desc},...d.opts.map(o=>({id:o.id,t:'x',label:`${d.label}: ${o.L}, ${o.label}`,desc:o.desc}))])];
+
+const ALL=[...N,...XE];XE.forEach(x=>byId[x.id]=x);
+const GROUPS=[['s','Study programs'],['x','Alternatives'],...TIERS];
 const W={high:3.5,moderate:2.2,low:1.2};
 const map=document.getElementById('map'),svg=document.getElementById('wires'),sheet=document.getElementById('sheet'),body=document.getElementById('sheetBody');
 let sel=null,selE=null;
@@ -282,7 +475,13 @@ const QA=[
 ['m4','Tom','2026-11-18','What happens to the interception wells after the mine closes?','They stay in operation through closure until monitoring shows seepage meets water quality objectives. Their operation is part of the closure plan and its financial security.'],
 ['a1','Kelly','2026-11-27','Will the topsoil be saved for reclamation?','Yes. Topsoil will be salvaged, stockpiled separately and seeded to prevent erosion, then reused during reclamation.'],
 ['v2','','2026-12-05','Is there somewhere to see the air monitoring data as it comes in?',''],
-['p1','Marie','2026-12-10','When is the next public open house?','']
+['p1','Marie','2026-12-10','When is the next public open house?',''],
+['s1','Grace','2026-11-20','Can one of the air monitors go at the school?','Yes. Draft v0.3 of the air quality terms of reference adds a station beside Riverton Elementary, measuring fine particulate (PM2.5) and nitrogen dioxide around the clock.'],
+['s2','','2026-11-25','Will noise be measured at night? The trucks are loudest around 4 am.','Each two-week survey runs day and night, and night-time results (10 pm to 7 am) will be reported separately.'],
+['s3','Elk Lake Lands Office','2026-12-01','Will the vegetation study include the plants we harvest, like Labrador tea and blueberry?','Yes. The draft now includes culturally important plants identified with Elk Lake land users, surveyed in the harvesting area as well as in the footprint.'],
+['s4','','2026-12-08','Will you survey the wetland in spring, when frogs and birds are breeding?',''],
+['x2','Sam','2026-12-02','Why is the East Basin option on the list when it is so close to Cedar Creek?','It has the smallest facility footprint and the lowest cost, so it is assessed for comparison. Its closeness to Cedar Creek and the wetland is a key concern and is shown in the comparison.'],
+['x6','','2026-12-12','If it is zero discharge, where does the water go in a really wet year?','']
 ].map(([n,who,date,q,a])=>({n,who,date,q,a}));
 const KEY='poe-demo-questions';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -294,10 +493,10 @@ function allQ(){return [...mine().map(x=>({...x,mine:1})).reverse(),...QA.slice(
 let qaSel=new Set(),askFor=null;
 const dv=document.getElementById('diagramView'),qv=document.getElementById('qaView'),ask=document.getElementById('ask'),form=document.getElementById('askForm'),done=document.getElementById('askDone');
 const qaBar=document.getElementById('qaBar');
-qaBar.innerHTML=TIERS.map(([t,name])=>`<details class="dd ${t}"><summary>${name}<b class="ddc"></b></summary><div class="ddp">${N.filter(n=>n.t===t).map(n=>`<label><input type="checkbox" value="${n.id}">${esc(n.label)}<span class="ddq" data-cq="${n.id}"></span></label>`).join('')}<button type="button" class="ddclear" data-clear="${t}">Clear</button></div></details>`).join('');
+qaBar.innerHTML=GROUPS.map(([t,name])=>`<details class="dd ${t}"><summary>${name}<b class="ddc"></b></summary><div class="ddp">${ALL.filter(n=>n.t===t).map(n=>`<label><input type="checkbox" value="${n.id}">${esc(n.label)}<span class="ddq" data-cq="${n.id}"></span></label>`).join('')}<button type="button" class="ddclear" data-clear="${t}">Clear</button></div></details>`).join('');
 qaBar.addEventListener('change',ev=>{const c=ev.target;if(c.type!=='checkbox')return;c.checked?qaSel.add(c.value):qaSel.delete(c.value);renderQA()});
 qaBar.addEventListener('toggle',ev=>{if(ev.target.open)qaBar.querySelectorAll('details[open]').forEach(d=>{if(d!==ev.target)d.open=false})},true);
-qaBar.addEventListener('click',ev=>{const c=ev.target.closest('[data-clear]');if(!c)return;N.filter(n=>n.t===c.dataset.clear).forEach(n=>qaSel.delete(n.id));renderQA()});
+qaBar.addEventListener('click',ev=>{const c=ev.target.closest('[data-clear]');if(!c)return;ALL.filter(n=>n.t===c.dataset.clear).forEach(n=>qaSel.delete(n.id));renderQA()});
 document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))qaBar.querySelectorAll('details[open]').forEach(d=>d.open=false)});
 document.getElementById('qaChips').addEventListener('click',ev=>{const u=ev.target.closest('[data-unsel]');if(u){qaSel.delete(u.dataset.unsel);renderQA()}});
 document.getElementById('qaClear').addEventListener('click',()=>{qaSel.clear();renderQA()});
@@ -306,23 +505,25 @@ function renderQA(){
  qaBar.querySelectorAll('input').forEach(i=>i.checked=qaSel.has(i.value));
  qaBar.querySelectorAll('.dd').forEach(d=>{const k=[...d.querySelectorAll('input')].filter(i=>i.checked).length;d.querySelector('.ddc').textContent=k||''});
  qaBar.querySelectorAll('[data-cq]').forEach(e=>{const k=all.filter(x=>x.n===e.dataset.cq).length;e.textContent=k?k:''});
- document.getElementById('qaChips').innerHTML=N.filter(n=>qaSel.has(n.id)).map(n=>`<button type="button" class="unsel ${n.t}" data-unsel="${n.id}" aria-label="Remove filter ${esc(n.label)}">${esc(n.label)} \u00d7</button>`).join(' ');
+ document.getElementById('qaChips').innerHTML=ALL.filter(n=>qaSel.has(n.id)).map(n=>`<button type="button" class="unsel ${n.t}" data-unsel="${n.id}" aria-label="Remove filter ${esc(n.label)}">${esc(n.label)} \u00d7</button>`).join(' ');
  document.getElementById('qaClear').hidden=!qaSel.size;
  const list=all.filter(x=>!qaSel.size||qaSel.has(x.n));
  const ans=list.filter(x=>x.a).length;
  document.getElementById('qaCount').textContent=(qaSel.size?`Showing ${list.length} of ${all.length} questions`:`${list.length} question${list.length===1?'':'s'}`)+` · ${ans} answered`+(qaSel.size?':':'');
  document.getElementById('qaList').innerHTML=list.length?list.map(x=>{const n=byId[x.n];return `<article class="qa ${n.t}"><div class="qhead"><button class="chip" data-go="${n.id}">${esc(n.label)}</button><span>${esc(x.who||'Anonymous')} · ${fmt(x.date)}</span></div><p class="q">${esc(x.q)}</p>${x.a?`<div class="ans"><b>Project team response</b><p>${esc(x.a)}</p></div>`:'<div class="pend">Response pending</div>'}${x.mine?'<div class="mine">Your question · saved in this browser only</div>':''}</article>`}).join(''):'<p class="note">No questions match these filters yet.</p>';
 }
+function view(){const h=location.hash;return h==='#pathways'?'map':h==='#qa'?'qa':h==='#ama'?'ama':'ex'}
 function route(){
- const v=location.hash==='#qa'?'qa':location.hash==='#ama'?'ama':'map';
- dv.hidden=v!=='map';qv.hidden=v!=='qa';av.hidden=v!=='ama';
- [['navMap','map'],['navQa','qa'],['navAma','ama']].forEach(([id,k])=>document.getElementById(id).toggleAttribute('aria-current',v===k));
+ const v=view();
+ dv.hidden=v!=='map';qv.hidden=v!=='qa';av.hidden=v!=='ama';exView.hidden=v!=='ex';document.getElementById('stages').hidden=v!=='map';
+ if(v==='ex')renderEx();
+ [['navEx','ex'],['navMap','map'],['navQa','qa'],['navAma','ama']].forEach(([id,k])=>document.getElementById(id).toggleAttribute('aria-current',v===k));
  if(v!=='map'){close();scrollTo(0,0)}
  if(v==='qa')renderQA();if(v==='ama')initChat();if(v==='map')draw();
 }
 function openAsk(id){
  askFor=id;const n=byId[id];
- ask.className={p:'p',a:'a',v:'v',m:'m',r:'r'}[n.t];
+ ask.className=n.t;document.getElementById('askTitle').textContent='sx'.includes(n.t)?'Comment or ask a question':'Ask a question';
  document.getElementById('askAbout').textContent='About: '+n.label;
  form.reset();document.getElementById('fErr').hidden=true;
  form.hidden=false;done.hidden=true;ask.hidden=false;
@@ -337,6 +538,7 @@ form.addEventListener('submit',ev=>{
  try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){QA.unshift({n:askFor,who:document.getElementById('fName').value.trim(),date:today(),q,a:''})}
  form.hidden=true;done.hidden=false;
  if(sel)open(sel);
+ if(view()==='ex')renderEx();
 });
 document.getElementById('askCancel').addEventListener('click',closeAsk);
 document.getElementById('doneClose').addEventListener('click',closeAsk);
@@ -346,6 +548,8 @@ ask.addEventListener('click',ev=>{if(ev.target===ask)closeAsk()});
 
 const SC=[
 {q:'What are the biggest risks to Coho salmon?',a:['Two project activities have high-strength pathways to Coho Salmon Habitat:',['Site Clearing: removing vegetation may increase sedimentation and alter hydrology in salmon-bearing streams.','Tailings Pond Operation: seepage or discharge could affect downstream water quality.'],'Two mitigation measures respond: 30-metre riparian buffers with native replanting, and groundwater interception wells with a liner upgrade to capture seepage.','Even with both in place, the assessment expects a residual effect: localized changes in stream temperature and substrate within 200 m of the project footprint.'],src:['v1','a1','a2','m1','m4','r1']},
+{q:'Where and when will air quality be monitored?',a:['The draft air quality study plan (terms of reference v0.3) proposes two years of baseline monitoring, 2027 to 2028, before construction starts.',['Four stations: Riverton school, the Elk Lake community, the north fence line, and a weather station at the plant site.','Fine particulate (PM2.5 and PM10), nitrogen dioxide and sulphur dioxide are measured around the clock; dustfall jars are changed monthly.'],'The draft is open for comment until February 28, 2027. You can comment on it from the Explore tab.'],src:['s1','v2']},
+{q:'Which tailings option is furthest from fish habitat?',a:['Of the three tailings storage options, the North Valley facility (option A) is furthest from fish-bearing water, at about 1.8 km. It also has the largest new footprint, about 210 hectares.',['East Basin (option B) is only 0.4 km from Cedar Creek and would affect about 12 hectares of wetland.','In-pit disposal (option C) needs no new facility and is 0.9 km from the river, but can\u2019t start until the pit is mined out, around year 6.'],'You can compare all three side by side on the Explore tab and say which one you prefer.'],src:['d1','x1','x2','x3']},
 {q:'Will there be more dust near town?',a:['At times, yes. Two activities affect air quality:',['Increased Traffic (moderate): diesel emissions and road dust from heavy vehicles.','Tailings Pond Operation (low): dust from dried tailings surfaces.'],'The Dust Suppression Program applies water and binding agents on haul roads and exposed tailings, with wind fences around the tailings facility.','The record is clear that this reduces but does not eliminate the problem: short-term PM2.5 exceedances are still expected during peak construction and dry summer conditions.'],src:['v2','a3','a2','m2','r2']},
 {q:'How will the project affect traditional land use?',a:['Two activities reach Indigenous Land Use:',['Site Clearing (moderate): may disturb areas of cultural significance and traditional harvesting grounds.','Increased Traffic (low): may impede access to traditional territories and add noise in culturally sensitive areas.'],'The response is the Cultural Monitoring & Access Plan: First Nations monitors during ground-disturbing work, and designated corridors kept open to harvesting and ceremonial areas.','The assessment identifies a permanent residual effect: the mine footprint reduces the area available for traditional harvesting and cultural practices, even with corridors maintained.'],src:['v3','a1','a3','m3','r3']},
 {q:'How many trucks a day will be on the highway?',a:['I couldn\u2019t find daily truck numbers in the assessment record. It describes additional heavy vehicle and personnel traffic on regional highways and local roads during construction and operation, but doesn\u2019t give counts.'],src:['a3'],hand:'a3'}
@@ -371,7 +575,7 @@ function askBot(q,r,i){
 }
 function initChat(){
  if(chatReady)return;chatReady=true;
- add('bot','<div class="who">Goldstream assistant</div><p>Hi! I can answer questions about the Goldstream Mine Expansion using its environmental assessment record. Every answer shows its sources. Try one of the questions below, or ask your own.</p>');
+ add('bot','<div class="who">Goldstream assistant</div><p>Hi! I can answer questions about the Goldstream Mine Expansion using its assessment record, draft study plans and alternatives. Every answer shows its sources. Try one of the questions below, or ask your own.</p>');
  asked.add(0);add('me',`<p>${esc(SC[0].q)}</p>`);add('bot',botHTML(SC[0],SC[0].q));renderSugg();
 }
 document.getElementById('amaForm').addEventListener('submit',ev=>{
@@ -419,7 +623,7 @@ function open(id){
  sheet.className='open '+cls;
  const li=(e,other)=>`<button class="link" data-id="${other.id}"><strong>${other.label}<span class="w w-${e.w}">${e.w}</span></strong><span>${e.d}</span></button>`;
  const up=E.filter(e=>e.t===id),dn=E.filter(e=>e.s===id);
- body.innerHTML=`<div class="k">${T[n.t]}</div><h3>${n.label}</h3><p>${n.desc}</p>`+
+ body.innerHTML=`<div class="k">${T[n.t]}</div><h3>${n.label}</h3><p>${n.desc}</p>${mediaHTML(id)}`+
   (()=>{const c=allQ().filter(x=>x.n===id).length;return `<div class="askrow"><button class="askbtn" data-ask="${id}">Ask a question about this</button>${c?`<a href="#qa" data-qa="${id}">${c} question${c>1?'s':''} on the Q&amp;A page</a>`:''}</div>`})()+
   (up.length?`<h4>Caused by</h4>${up.map(e=>li(e,byId[e.s])).join('')}`:'')+
   (dn.length?`<h4>${n.t==='v'?'Addressed by':n.t==='m'?'Leaves':'Leads to'}</h4>${dn.map(e=>li(e,byId[e.t])).join('')}`:'');
@@ -435,19 +639,202 @@ function openEdge(i){
 }
 
 document.addEventListener('click',ev=>{
- if(ev.target.closest('#ask'))return;
+ if(ev.target.closest('#ask,#lb'))return;
+ const md=ev.target.closest('[data-media]');if(md){const[i,k]=md.dataset.media.split(':');openMedia(i,+k);return}
  const ak=ev.target.closest('[data-ask]');if(ak){openAsk(ak.dataset.ask);return}
  const ql=ev.target.closest('[data-qa]');if(ql){qaSel=new Set([ql.dataset.qa]);if(location.hash==='#qa')renderQA();return}
- const go=ev.target.closest('[data-go]');if(go){const id=go.dataset.go;location.hash='';setTimeout(()=>open(id),60);return}
+ const go=ev.target.closest('[data-go]');if(go){goTo(go.dataset.go);return}
  const sg=ev.target.closest('[data-sugg]');if(sg){const i=+sg.dataset.sugg;askBot(SC[i].q,SC[i],i);return}
  const hd=ev.target.closest('[data-handoff]');if(hd){const h=handQ[+hd.dataset.handoff];openAsk(h.n);document.getElementById('fQ').value=h.q;return}
- if(ev.target.closest('header,#qaView,#amaView'))return;
+ if(ev.target.closest('header,#qaView,#amaView,#exView'))return;
  const b=ev.target.closest('[data-id]');
  const he=ev.target.closest('[data-edge]');if(he){const i=+he.dataset.edge;selE===i?close():openEdge(i);return}
  if(b){ev.stopPropagation();const id=b.dataset.id;(id===sel&&!b.classList.contains('link'))?close():open(id);return}
  if(ev.target.closest('#close')||!ev.target.closest('#sheet'))close();
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){qaBar.querySelectorAll('details[open]').forEach(d=>d.open=false);if(!ask.hidden)closeAsk();else close()}});
+// ---- Explore tab ----
+const exView=document.getElementById('exView'),exMap=document.getElementById('exMap'),exPanel=document.getElementById('exPanel'),below=document.getElementById('below'),mapcard=document.getElementById('mapcard');
+let exTopic='study',exStudy='s1',exStation=null,exDec='d1',exOpt=null,exK=1;
+const store=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const REACT='poe-demo-react',PREF='poe-demo-prefs';
+const TOPICS=[['study','s','Study programs','Air, noise, vegetation, wetlands, fish','Pilot · open for comment'],['alt','x','Project alternatives','Tailings location, mine water','Draft options'],['pw','pw','Effects pathways','How activities affect what people value','Opens its own tab'],['cl','cl','Closure scenarios','Closure options and criteria','Coming 2027']];
+const MONTHS='JFMAMJJASOND'.split('');
+function base(K){
+ const f=13*K,mob=K>1,lb=(x,y,t,c='',a='middle',minor=0)=>minor&&mob?'':`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}" style="font-size:${f}px">${t}</text>`;
+ const bl=(pts)=>pts.map(([x,y])=>`<rect class="bld" x="${x}" y="${y}" width="9" height="7" rx="1"/>`).join('');
+ return `<rect class="land" width="800" height="500"/>
+<ellipse class="water" cx="110" cy="90" rx="80" ry="44"/>
+<path class="wet" d="M548,178 C560,150 640,150 668,172 C690,192 660,226 610,228 C565,230 540,205 548,178Z"/>
+<ellipse class="wet" cx="170" cy="140" rx="26" ry="14"/>
+<path class="river" stroke-width="10" d="M178,116 C250,170 230,260 330,295 S510,330 590,360 S720,400 800,420"/>
+<path class="river" stroke-width="5" d="M565,0 C545,90 600,140 585,200 S520,280 500,323"/>
+<path class="exp" d="M330,140 L430,118 L470,180 L440,240 L350,240 L318,195Z"/>
+<path class="pit" d="M350,150 L420,140 L445,185 L420,225 L360,222 L340,190Z"/>
+<path class="road" d="M295,282 C295,330 280,400 290,455"/><path class="road" d="M320,262 C335,250 345,236 355,224"/>
+<rect class="plant" x="270" y="252" width="50" height="30" rx="3"/>
+<path class="hwy" d="M0,455 L800,455"/>
+${bl([[520,392],[534,398],[548,390],[560,402],[526,410],[542,414],[572,394],[556,416]])}
+${bl([[56,162],[70,170],[84,160],[62,180],[92,176]])}
+<path d="M772,14 L781,40 L772,34 L763,40Z" fill="var(--mute)"/>${lb(772,58,'N')}
+<path d="M640,486 L720,486" stroke="var(--mute)" stroke-width="2"/><path d="M640,481 L640,491 M720,481 L720,491" stroke="var(--mute)" stroke-width="2"/>${lb(680,478,'1 km','','middle',1)}
+${lb(110,95,'Elk Lake','wl')}${lb(650,352,'Goldstream River','wl','middle',1)}${lb(560,40,'Cedar Creek','wl','end',1)}
+${lb(608,250,'Cedar Creek wetland','','middle',1)}${lb(392,190,'Existing pit')}${lb(400,256,'Proposed expansion','','middle',1)}
+${lb(264,272,'Plant site','','end',1)}${lb(12,447,'Highway 7','','start',1)}${lb(548,440,'Riverton')}${lb(78,212,'Elk Lake community','','middle',1)}`;
+}
+function renderMap(){
+ const K=exK,f=13*K;let o='';
+ if(exTopic==='study'){const s=SBY[exStudy];
+  o=s.st.map((p,i)=>{const on=exStation===i,r=(on?13:10)*K,right=p[0]>600;
+   return `<g class="st${on?' on':''}" data-st="${i}" tabindex="0" role="button" aria-label="${esc(p[2])}"><circle cx="${p[0]}" cy="${p[1]}" r="${r}"/><text class="num" x="${p[0]}" y="${p[1]+f*.36}" style="font-size:${f}px">${i+1}</text>${K>1?'':`<text x="${right?p[0]-r-4:p[0]+r+4}" y="${p[1]+5}" text-anchor="${right?'end':'start'}" style="font-size:${f}px">${esc(p[2])}</text>`}</g>`}).join('');
+ }else{const d=DBY[exDec];
+  o=d.opts.map(op=>{const on=exOpt===op.id;return `<g class="opt${on?' on':''}${exOpt&&!on?' off':''}" data-opt="${op.id}" tabindex="0" role="button" aria-label="Option ${op.L}: ${esc(op.label)}">${op.d?`<path d="${op.d}"/>`:''}${op.pipe?`<path class="pipe" d="${op.pipe}"/>`:''}<circle cx="${op.lx}" cy="${op.ly}" r="${15*K}"/><text x="${op.lx}" y="${op.ly+f*.42}" style="font-size:${f*1.2}px">${op.L}</text></g>`}).join('');
+ }
+ exMap.innerHTML=base(K)+o;
+}
+const qCount=id=>allQ().filter(x=>x.n===id).length;
+const askRow=(id,label)=>{const c=qCount(id);return `<div class="askrow"><button class="askbtn" data-ask="${id}">${label}</button>${c?`<a href="#qa" data-qa="${id}">${c} question${c>1?'s':''} on the Q&amp;A page</a>`:''}</div>`};
+const chips=ids=>ids.map(id=>`<button class="chip ${byId[id].t}" data-go="${id}">${esc(byId[id].label)}</button>`).join('');
+function panelStudy(){
+ const s=SBY[exStudy];
+ if(exStation!=null){const p=s.st[exStation];
+  return `<button class="back" data-back>\u2190 ${esc(s.label)} study</button><div class="k">Monitoring location ${exStation+1} of ${s.st.length}</div><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><h4>What is measured here</h4><ul>${s.measure.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><h4>When</h4><p>${esc(s.when)}</p>${askRow(s.id,'Comment on this location')}`}
+ const mine=store(REACT,{})[s.id],yes=s.yes+(mine==='yes'),miss=s.miss+(mine==='miss');
+ return `<div class="k">Study program · ${esc(s.kind)}</div><h3>${esc(s.label)} study</h3><span class="status">${esc(s.status)}</span><p>${esc(s.desc)}</p>
+ ${askRow(s.id,'Comment or ask a question')}
+ <h4>What we will measure</h4><ul>${s.measure.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+ <h4>How</h4><p>${esc(s.how)}</p><h4>When</h4><p>${esc(s.when)}</p>
+ <h4>Monitoring locations</h4>${s.st.map((p,i)=>`<button class="link" data-st="${i}"><strong>${i+1}. ${esc(p[2])}</strong><span>${esc(p[3])}</span></button>`).join('')}
+ <h4>Linked effects pathways</h4><div>${chips(s.links)}</div>
+ <h4>Documents</h4><div class="docs">${s.docs.map(d=>`<span class="doc">${esc(d)}</span>`).join('')}</div>
+ <div class="react"><b>Does this study plan cover what matters to you?</b><div class="btns"><button data-react="yes" aria-pressed="${mine==='yes'}">Yes, looks right</button><button data-react="miss" aria-pressed="${mine==='miss'}">Something\u2019s missing</button></div><div class="tally">${yes} say it looks right · ${miss} say something\u2019s missing (sample data${mine?', including you':''})</div></div>`;
+}
+function prefs(d){
+ const mine=store(PREF,{})[d.id],tot=d.opts.reduce((a,o)=>a+o.votes,0)+(mine?1:0);
+ return `<div class="react"><b>Which option do you prefer?</b>${d.opts.map(o=>{const n=o.votes+(mine===o.id),pc=Math.round(100*n/tot);return `<button class="pref${mine===o.id?' on':''}" data-pref="${o.id}" style="--p:${pc}%" aria-pressed="${mine===o.id}"><span>${o.L} · ${esc(o.label)}</span><span>${pc}%</span></button>`}).join('')}<div class="tally">${tot} responses (sample data${mine?', including yours':''})</div></div>`;
+}
+function panelAlt(){
+ const d=DBY[exDec];
+ if(exOpt){const o=OBY[exOpt];
+  return `<button class="back" data-back>\u2190 All options</button><div class="k">${esc(d.label)} · option ${o.L}</div><h3>${esc(o.label)}</h3><p>${esc(o.desc)}</p><h4>Advantages</h4><ul>${o.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Drawbacks</h4><ul>${o.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${askRow(o.id,'Comment or ask a question')}${prefs(d)}`}
+ return `<div class="k">Project alternatives · decision</div><h3>${esc(d.label)}</h3><span class="status">Draft options for discussion</span><p>${esc(d.desc)}</p>
+ ${askRow(d.id,'Comment or ask a question')}
+ <h4>Options</h4>${d.opts.map(o=>`<button class="link" data-opt="${o.id}"><strong>${o.L} · ${esc(o.label)}</strong><span>${esc(o.desc)}</span></button>`).join('')}${prefs(d)}`;
+}
+function renderEx(){
+ const cls=exTopic==='study'?'s':'x';
+ document.getElementById('topics').innerHTML=TOPICS.map(([k,c,l,sub,tag])=>`<button class="topic ${c}" data-topic="${k}" aria-pressed="${k===exTopic}"${k==='cl'?' disabled':''}><em>${tag}</em><b>${l}</b><span>${sub}</span></button>`).join('');
+ document.getElementById('subs').className='subs '+cls;
+ document.getElementById('subs').innerHTML=exTopic==='study'?STUDIES.map(s=>`<button data-study="${s.id}" aria-pressed="${s.id===exStudy}">${esc(s.label)}</button>`).join(''):DECS.map(d=>`<button data-dec="${d.id}" aria-pressed="${d.id===exDec}">${esc(d.label)}</button>`).join('');
+ mapcard.className='mapcard '+cls;exPanel.className='expanel '+cls;
+ exMap.setAttribute('aria-label',exTopic==='study'?`Map of ${SBY[exStudy].label} study monitoring locations`:`Map of ${DBY[exDec].label} options`);
+ renderMap();
+ if(exTopic==='study'){const s=SBY[exStudy];
+  below.innerHTML=`<h4>Field schedule · ${esc(s.tl)}</h4><div class="tl">${s.months.map(m=>`<i class="${m?'on':''}"></i>`).join('')}</div><div class="ml">${MONTHS.map(m=>`<span>${m}</span>`).join('')}</div><p class="tn">${esc(s.when)}</p>`;
+  exPanel.innerHTML=panelStudy();
+ }else{const d=DBY[exDec];
+  below.innerHTML=`<h4>Compare the options</h4><div class="cmpw"><table class="cmp"><thead><tr><th></th>${d.opts.map(o=>`<th class="${exOpt===o.id?'sel':''}"><button data-opt="${o.id}" aria-pressed="${exOpt===o.id}">${o.L} · ${esc(o.label)}</button></th>`).join('')}</tr></thead><tbody>${d.crit.map((c,i)=>`<tr><td>${esc(c)}</td>${d.opts.map(o=>`<td class="${exOpt===o.id?'sel':''}"><i class="rt rt-${o.vals[i][1]}"></i>${esc(o.vals[i][0])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="tn"><i class="rt rt-g"></i>Better <i class="rt rt-f" style="margin-left:10px"></i>Mixed <i class="rt rt-p" style="margin-left:10px"></i>Worse · draft comparison for discussion</p>`;
+  exPanel.innerHTML=panelAlt();
+ }
+}
+function exSelect(id){
+ if(SBY[id]){exTopic='study';exStudy=id;exStation=null}
+ else if(DBY[id]){exTopic='alt';exDec=id;exOpt=null}
+ else if(OBY[id]){exTopic='alt';exDec=OBY[id].dec;exOpt=id}
+}
+function goTo(id){
+ const n=byId[id];if(!n)return;
+ if('pavmr'.includes(n.t)){location.hash='pathways';setTimeout(()=>open(id),60);return}
+ exSelect(id);if(view()!=='ex')location.hash='';else renderEx();scrollTo(0,0);
+}
+const reveal=()=>{if(innerWidth<1000)exPanel.scrollIntoView({behavior:'smooth',block:'start'})};
+exView.addEventListener('click',ev=>{
+ const g=k=>ev.target.closest('['+k+']');let e;
+ if(e=g('data-topic')){const k=e.dataset.topic;if(k==='pw'){location.hash='pathways';return}if(k==='cl')return;exTopic=k;exStation=null;exOpt=null;renderEx();return}
+ if(e=g('data-study')){exStudy=e.dataset.study;exStation=null;renderEx();return}
+ if(e=g('data-dec')){exDec=e.dataset.dec;exOpt=null;renderEx();return}
+ if(e=g('data-st')){const i=+e.dataset.st,fromList=e.classList.contains('link');exStation=exStation===i&&!fromList?null:i;renderEx();if(exStation!=null)reveal();return}
+ if(e=g('data-opt')){const id=e.dataset.opt,fromList=e.classList.contains('link');exOpt=exOpt===id&&!fromList?null:id;renderEx();if(exOpt&&e.closest('#exMap'))reveal();return}
+ if(e=g('data-back')){exStation=null;exOpt=null;renderEx();return}
+ if(e=g('data-react')){const r=store(REACT,{}),v=e.dataset.react;r[exStudy]=r[exStudy]===v?undefined:v;save(REACT,r);renderEx();
+  if(r[exStudy]==='miss'){openAsk(exStudy);document.getElementById('fQ').value='Something missing from the '+SBY[exStudy].label.toLowerCase()+' study plan: '}return}
+ if(e=g('data-pref')){const p=store(PREF,{}),id=e.dataset.pref;p[exDec]=p[exDec]===id?undefined:id;save(PREF,p);renderEx();return}
+});
+exView.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('g[tabindex]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+new ResizeObserver(()=>{const K=exMap.clientWidth&&exMap.clientWidth<560?1.9:1;if(K!==exK){exK=K;if(!exView.hidden)renderMap()}}).observe(exMap);
+// ---- Media (photos, video, drone footage) in the detail pane ----
+const ROUTES={
+ site:['0 0 800 500','150 60 400 250','300 110 300 188','430 150 300 188','0 0 800 500'],
+ clear:['280 90 240 150','320 120 180 112','360 160 160 100','300 100 240 150'],
+ river:['150 90 240 150','260 220 240 150','440 280 240 150','600 330 200 125'],
+ pit:['330 120 160 100','300 100 220 138','350 140 120 75','330 120 160 100'],
+ creek:['520 20 200 125','520 120 200 125','470 220 200 125']
+};
+const MEDIA={
+ p1:[{type:'drone',title:'Drone flyover of the project area',date:'Sep 2026',route:'site'}],
+ a1:[{type:'photo',title:'Forest edge at the north expansion boundary',date:'Aug 2026',scene:'clearing'},{type:'drone',title:'Drone: proposed clearing area',date:'Sep 2026',route:'clear'}],
+ a2:[{type:'photo',title:'Existing tailings facility, east embankment',date:'Jul 2026',scene:'tailings'},{type:'drone',title:'Drone: pit and tailings area',date:'Sep 2026',route:'pit'}],
+ a3:[{type:'photo',title:'Highway 7 at the haul road junction',date:'Jun 2026',scene:'highway'}],
+ v1:[{type:'photo',title:'Coho spawning in the Goldstream River',date:'Oct 2025',scene:'salmon'},{type:'drone',title:'Drone: Goldstream River corridor',date:'Sep 2026',route:'river'},{type:'photo',title:'Goldstream River below the plant site',date:'May 2026',scene:'river'}],
+ v2:[{type:'photo',title:'Dust from the haul road on a dry day',date:'Aug 2025',scene:'dust'}],
+ v3:[{type:'photo',title:'Elk Lake, looking north from the community',date:'Jun 2026',scene:'lake'}],
+ m1:[{type:'photo',title:'Riparian replanting trial',date:'Jun 2026',scene:'planting'},{type:'drone',title:'Drone: Cedar Creek and wetland',date:'Sep 2026',route:'creek'}],
+ m2:[{type:'photo',title:'Water truck on the haul road',date:'Aug 2026',scene:'dust'}],
+ m4:[{type:'photo',title:'Seepage interception pilot well',date:'Jul 2026',scene:'tailings'}],
+ r1:[{type:'photo',title:'Stream bed near the project footprint',date:'May 2026',scene:'river'}]
+};
+const tree=(x,y,h,c='#2f5d3a')=>`<path d="M${x},${y-h} L${x+h*.36},${y} L${x-h*.36},${y}Z" fill="${c}"/>`;
+const forest=(x0,x1,y,h,step=9,c)=>{let o='';for(let x=x0,i=0;x<=x1;x+=step,i++)o+=tree(x,y+(i%3)*2,h*(.75+((i*37)%10)/25),c);return o};
+const SKY=`<defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc6e4"/><stop offset="1" stop-color="#e9f1ee"/></linearGradient><linearGradient id="gwt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7ea3"/><stop offset="1" stop-color="#163d52"/></linearGradient></defs><rect width="320" height="180" fill="url(#gsk)"/>`;
+const HILLS=`<path d="M0,78 C50,52 90,70 140,56 S240,46 320,66 L320,100 L0,100Z" fill="#a8bdb0"/><path d="M0,92 C60,74 120,90 180,78 S280,80 320,86 L320,110 L0,110Z" fill="#87a38b"/>`;
+function scene(k){
+ switch(k){
+ case 'river':return SKY+HILLS+`<rect y="100" width="320" height="80" fill="#6f9256"/>${forest(0,110,104,26)}${forest(205,320,104,26)}<path d="M130,100 C150,120 120,140 90,180 L230,180 C200,140 190,120 165,100Z" fill="#6ea8c9"/><path d="M140,125 C150,130 160,128 172,132" stroke="#d8ecf5" stroke-width="2" fill="none"/><ellipse cx="110" cy="168" rx="12" ry="5" fill="#8d8a80"/><ellipse cx="215" cy="160" rx="9" ry="4" fill="#8d8a80"/>`;
+ case 'lake':return SKY+HILLS+`<rect y="98" width="320" height="82" fill="#7cb2d0"/><path d="M0,98 L320,98 L320,104 L0,104Z" fill="#5f8f6a"/>${forest(0,320,100,18,7)}<path d="M0,150 C60,140 120,160 200,150 S290,148 320,156 L320,180 L0,180Z" fill="#6f9256"/>${forest(0,70,168,30,10)}<path d="M150,128 L190,128 L184,133 L156,133Z" fill="#7a4b2a"/>`;
+ case 'salmon':{const fish=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0,0 C14,-10 40,-10 52,0 C40,10 14,10 0,0Z" fill="#c2413b"/><path d="M38,-6 C46,-6 52,-2 52,0 C46,4 42,5 38,6Z" fill="#3f6b4a"/><path d="M0,0 L-12,-8 L-9,0 L-12,8Z" fill="#9e2f2a"/><circle cx="46" cy="-1" r="1.5" fill="#111"/></g>`;
+  return `<defs><linearGradient id="gwt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7ea3"/><stop offset="1" stop-color="#163d52"/></linearGradient></defs><rect width="320" height="180" fill="url(#gwt)"/><path d="M40,0 L80,0 L30,180 L10,180Z M170,0 L200,0 L170,180 L150,180Z" fill="#fff" opacity=".07"/><path d="M0,150 C80,140 200,155 320,145 L320,180 L0,180Z" fill="#8c7b5e"/>${[20,48,75,102,140,175,210,250,290].map((x,i)=>`<ellipse cx="${x}" cy="${160+(i%3)*5}" rx="${7+i%3*2}" ry="4" fill="#a8977a"/>`).join('')}${fish(70,95,1.3)}${fish(170,120,1.1)}${fish(220,72,.9)}`}
+ case 'clearing':return SKY+HILLS+`<rect y="100" width="320" height="80" fill="#a3865d"/>${forest(0,90,108,34,8)}${[120,150,175,205,240,262,290].map((x,i)=>`<rect x="${x}" y="${128+(i%3)*12}" width="7" height="5" rx="1" fill="#6b4f2e"/>`).join('')}<path d="M100,108 C140,112 200,106 320,112" stroke="#8b6f4a" stroke-width="3" fill="none"/><rect x="200" y="132" width="44" height="20" rx="2" fill="#e0a526"/><rect x="226" y="120" width="16" height="14" fill="#c98f17"/><path d="M200,136 L170,116 L160,134" stroke="#c98f17" stroke-width="5" fill="none"/><rect x="196" y="152" width="52" height="7" rx="3" fill="#333"/>`;
+ case 'tailings':return SKY+HILLS+`<rect y="100" width="320" height="80" fill="#8a8a6e"/><path d="M20,110 L300,104 L310,150 L10,156Z" fill="#cfc6b0"/><path d="M50,116 L280,110 L290,142 L40,146Z" fill="#8fb3b0"/><path d="M0,156 L320,150 L320,180 L0,180Z" fill="#9c8f78"/><path d="M0,156 L320,150" stroke="#7b6f5a" stroke-width="3"/><path d="M290,128 L320,126" stroke="#444" stroke-width="3"/><rect x="250" y="160" width="10" height="16" fill="#6b6b6b"/><circle cx="255" cy="158" r="4" fill="#d1d5db"/>`;
+ case 'highway':return SKY+HILLS+`<rect y="100" width="320" height="80" fill="#7b9a5e"/>${forest(0,120,104,24)}${forest(215,320,104,24)}<path d="M150,100 L170,100 L260,180 L60,180Z" fill="#5b5b5b"/><path d="M160,104 L160,112 M160,122 L160,134 M160,146 L160,164" stroke="#f2d64b" stroke-width="2"/><rect x="172" y="128" width="40" height="22" fill="#e6e6e6"/><rect x="200" y="134" width="22" height="16" fill="#2f5f8f"/><circle cx="182" cy="152" r="5" fill="#222"/><circle cx="212" cy="152" r="5" fill="#222"/>`;
+ case 'planting':return SKY+HILLS+`<rect y="100" width="320" height="80" fill="#7d9b5f"/><path d="M0,140 C80,130 160,150 320,136 L320,160 C160,172 80,150 0,162Z" fill="#6ea8c9"/><path d="M0,140 C80,130 160,150 320,136" stroke="#8b6f4a" stroke-width="4" fill="none"/>${[30,62,95,130,165,200,236,270,300].map((x,i)=>`<g><rect x="${x}" y="${112+(i%2)*6}" width="4" height="14" fill="#f3f4f6"/><path d="M${x+2},${112+(i%2)*6} c-6,-6 -2,-12 0,-14 c2,2 6,8 0,14" fill="#4c9a4c"/></g>`).join('')}`;
+ case 'dust':return SKY+HILLS+`<rect y="100" width="320" height="80" fill="#a8946d"/>${forest(230,320,106,22)}<path d="M0,150 C100,130 200,128 320,120 L320,136 C200,142 100,148 0,170Z" fill="#c9b48a"/><ellipse cx="90" cy="128" rx="60" ry="22" fill="#e2d3b0" opacity=".75"/><ellipse cx="40" cy="120" rx="44" ry="18" fill="#e2d3b0" opacity=".55"/><rect x="130" y="126" width="46" height="20" fill="#e0a526"/><rect x="166" y="130" width="18" height="16" fill="#c98f17"/><circle cx="140" cy="148" r="5" fill="#222"/><circle cx="172" cy="148" r="5" fill="#222"/><path d="M200,140 q12,-10 26,0 M204,146 q12,-8 24,2" stroke="#a5d3ec" stroke-width="2" fill="none"/>`;
+ }
+ return SKY+HILLS;
+}
+const HUD=(t)=>`<g class="hud" style="font:700 ${t?14:12}px sans-serif"><circle cx="22" cy="20" r="5" fill="#ef4444"/><text x="32" y="25" fill="#fff">REC</text><text class="hudt" x="778" y="25" text-anchor="end" fill="#fff">00:00</text><path d="M392,250 h16 M400,242 v16" stroke="#fff" stroke-width="2" opacity=".8"/><text x="22" y="484" fill="#fff">ALT 120 m · 12 m/s</text></g>`;
+function droneSVG(m,live){
+ const r=ROUTES[m.route];
+ const canopy=`<defs><pattern id="cnp" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="7" fill="#4f7d49"/><circle cx="25" cy="14" r="9" fill="#5b8a52"/><circle cx="40" cy="5" r="6" fill="#476f42"/><circle cx="14" cy="30" r="8" fill="#5b8a52"/><circle cx="34" cy="34" r="7" fill="#4f7d49"/><circle cx="4" cy="44" r="5" fill="#476f42"/></pattern></defs>`;
+ return `<svg class="mapsvg drone" viewBox="${r[0]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${base(1).replace('<rect class="land" width="800" height="500"/>','<rect class="land" width="800" height="500"/>'+canopy+'<rect width="800" height="500" fill="url(#cnp)" opacity=".85"/>')}${live?`<animate attributeName="viewBox" dur="12s" values="${r.join(';')}" fill="freeze" begin="0s"/>`:''}</svg>`;
+}
+function thumb(m){
+ const inner=m.type==='drone'?droneSVG(m,0):`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene(m.scene)}</svg>`;
+ return inner+(m.type==='drone'?`<span class="play" aria-hidden="true"></span><span class="dur">Drone · 0:12</span>`:'');
+}
+function mediaHTML(id){
+ const ms=MEDIA[id];if(!ms)return '';
+ return `<h4>Photos and video <span class="smp">Sample media</span></h4><div class="gal">${ms.map((m,i)=>`<button class="th" data-media="${id}:${i}" aria-label="${m.type==='drone'?'Play video':'View photo'}: ${esc(m.title)}">${thumb(m)}</button>`).join('')}</div>`;
+}
+const lb=document.getElementById('lb');let lbId=null,lbI=0,lbTimer=null;
+function lbRender(){
+ const ms=MEDIA[lbId],m=ms[lbI];clearInterval(lbTimer);
+ const stage=m.type==='drone'?`<div class="stage">${droneSVG(m,1)}<svg class="hudsvg" viewBox="0 0 800 500" aria-hidden="true">${HUD(1)}</svg></div><div class="vc"><button class="pp" aria-label="Pause">\u275a\u275a</button><div class="bar"><i></i></div><span class="vt">0:00 / 0:12</span></div>`:`<div class="stage"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(m.title)}">${scene(m.scene)}</svg></div>`;
+ lb.querySelector('.lbbody').innerHTML=`${stage}<div class="cap"><b>${esc(m.title)}</b><span>${m.type==='drone'?'Drone footage':'Photo'} · ${esc(m.date)} · Goldstream project team · <em>illustration standing in for real ${m.type==='drone'?'footage':'photo'}</em></span></div><div class="cnt">${lbI+1} / ${ms.length}</div>`;
+ lb.querySelector('.prev').hidden=lb.querySelector('.next').hidden=ms.length<2;
+ if(m.type==='drone'){
+  const sv=lb.querySelector('.drone'),bar=lb.querySelector('.bar i'),vt=lb.querySelector('.vt'),ht=lb.querySelector('.hudt'),pp=lb.querySelector('.pp');let playing=true;
+  const tick=()=>{const t=Math.min(12,sv.getCurrentTime());bar.style.width=(t/12*100)+'%';const s=Math.floor(t);vt.textContent=`0:${String(s).padStart(2,'0')} / 0:12`;ht.textContent=`00:${String(s).padStart(2,'0')}`;if(t>=12&&playing){playing=false;sv.pauseAnimations();pp.textContent='\u21bb';pp.setAttribute('aria-label','Replay')}};
+  pp.onclick=()=>{if(playing){sv.pauseAnimations();playing=false;pp.textContent='\u25b6';pp.setAttribute('aria-label','Play')}else{if(sv.getCurrentTime()>=12)sv.setCurrentTime(0);sv.unpauseAnimations();playing=true;pp.textContent='\u275a\u275a';pp.setAttribute('aria-label','Pause')}};
+  lb.querySelector('.bar').onclick=ev=>{const r=ev.currentTarget.getBoundingClientRect();sv.setCurrentTime(12*(ev.clientX-r.left)/r.width);tick()};
+  lbTimer=setInterval(tick,100);
+ }
+}
+function openMedia(id,i){lbId=id;lbI=i;lb.hidden=false;lbRender();lb.querySelector('.lbx').focus()}
+function closeMedia(){lb.hidden=true;clearInterval(lbTimer);lb.querySelector('.lbbody').innerHTML=''}
+function stepMedia(d){const n=MEDIA[lbId].length;lbI=(lbI+d+n)%n;lbRender()}
+lb.addEventListener('click',ev=>{if(ev.target.closest('.lbx')||ev.target===lb)closeMedia();else if(ev.target.closest('.prev'))stepMedia(-1);else if(ev.target.closest('.next'))stepMedia(1)});
+document.addEventListener('keydown',ev=>{if(lb.hidden)return;if(ev.key==='Escape'){ev.stopImmediatePropagation();closeMedia()}else if(ev.key==='ArrowLeft')stepMedia(-1);else if(ev.key==='ArrowRight')stepMedia(1)},true);
 close();route();
 }
 </script>
